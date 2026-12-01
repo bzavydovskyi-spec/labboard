@@ -19,7 +19,7 @@ for f in ['pdf.min.mjs','pdf.worker.min.mjs','PDFJS-LICENSE.txt']: shutil.copy(o
 m=json.load(open(os.path.join(pub,'manifest.webmanifest'),encoding='utf-8')); m['name']='LABBoard — шкільна версія'; m['short_name']='LABBoard'; m['id']='labboard-school'
 json.dump(m,open(os.path.join(a.out,'manifest.webmanifest'),'w',encoding='utf-8'),ensure_ascii=False,indent=2)
 open(os.path.join(a.out,'sw.js'),'w',encoding='utf-8').write("""/* LABBoard (шкільна версія): усе для роботи без інтернету зберігається на пристрої */
-const CACHE = 'labboard-school-2.5';
+const CACHE = 'labboard-school-2.6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png', './fonts-pdf.json', './vendor/pdf.min.mjs', './vendor/pdf.worker.min.mjs'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
