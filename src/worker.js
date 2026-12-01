@@ -12,7 +12,7 @@
 */
 import { DurableObject } from 'cloudflare:workers';
 
-const VERSION = '2.4';
+const VERSION='2.5';
 const MAX_PEERS = 60;             // учитель + до 59 учнів
 const MAX_BUFFER = 4_000_000;     // скільки байтів змін учнів тримати, поки вчитель перепідключається
 const STALE_MS = 3 * 3600_000;    // через 3 год без учителя код уроку можна зайняти знову

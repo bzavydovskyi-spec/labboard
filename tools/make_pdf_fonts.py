@@ -8,7 +8,7 @@ faces=re.findall(r"@font-face\{font-family:'(\w+)';[^}]*?src:url\(data:font/woff
 def ttf_bytes(f):
     b=io.BytesIO(); f.flavor=None; f.save(b); return base64.b64encode(b.getvalue()).decode()
 res={}
-for fam,weights in [('Manrope',[500,700,800]),('Caveat',[600])]:
+for fam,weights in [('Manrope',[500,700,800]),('Caveat',[600]),('Propysy',[400])]:
     for w in weights:
         key=f'{fam}{w}'; res[key]=[]
         for name,b64 in faces:

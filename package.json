@@ -4,7 +4,8 @@
   "description": "LABBoard — інтерактивна дошка й сервер спільного уроку на Cloudflare. Проєкт LAB Богдана Завидовського.",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "build": "python3 tools/build_release.py"
   },
   "license": "SEE LICENSE IN LICENSE.md",
   "devDependencies": {
