@@ -901,6 +901,51 @@ body.dockhide #apBar,body.zen #apBar{bottom:calc(max(14px,env(safe-area-inset-bo
 @media (max-width:820px){ .phys .obj{top:8px!important} .phys.flat .obj{top:-12px!important} }
 @media (pointer:coarse){ #emptyHint p:last-child{display:none} }
 #props{scrollbar-width:none} #props::-webkit-scrollbar{display:none}
+/* ===== 2.7: Функціонал+ і купівля в дошці, «Двоє біля дошки», таблиці ===== */
+#plusCard.p7{padding:0;display:flex;flex-direction:column;overflow:hidden;max-width:600px!important}
+.p7 .p7-top{position:relative;padding:24px 26px 18px;background:radial-gradient(120% 150% at 0% 0%,rgba(242,177,52,.26),transparent 55%),radial-gradient(120% 150% at 100% 0%,rgba(47,191,127,.24),transparent 55%)}
+.p7 .p7-top h2{font-size:24px;margin:0 44px 6px 0;text-wrap:balance}
+.p7 .p7-top p{margin:0;font-size:15px;color:#d4dae6}
+.p7 .p7-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#c9d1e0;background:rgba(255,255,255,.08)}
+.p7 .p7-x:hover{background:rgba(255,255,255,.16);color:#fff}
+.p7 .p7-mid{overflow:auto;padding:6px 26px 14px;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+.p7 .p7-l{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.p7 .p7-i{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.p7 .p7-i svg{flex:none;width:22px;height:22px;color:#f5cf7c;margin-top:1px}
+.p7 .p7-i b{display:block;font-size:14.5px;line-height:1.3;color:#fff}
+.p7 .p7-i span span{display:block;font-size:13px;line-height:1.4;color:#b6bfce;margin-top:2px}
+.p7 .p7-i.hl{grid-column:1/-1;order:-1;border:0;margin:10px 0 4px;padding:14px 16px;border-radius:14px;background:rgba(242,177,52,.13);box-shadow:inset 0 0 0 1.5px #f2b134}
+.p7 .p7-ft{padding:16px 26px calc(18px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.09);background:rgba(10,15,30,.35)}
+.p7 .p7-buy{display:flex;align-items:center;gap:18px}
+.p7 .p7-pr{flex:none;line-height:1.15} .p7 .p7-pr b{display:block;font-family:var(--display);font-size:27px;font-weight:700;color:#fff;white-space:nowrap} .p7 .p7-pr span{font-size:13px;color:#f5cf7c;font-weight:700}
+.p7 .p7-buy .btn{flex:1;height:54px;font-size:16.5px}
+.p7 .p7-how{margin:10px 0 0;font-size:13px;color:#b6bfce;line-height:1.45}
+.p7 .p7-have{margin-top:4px;padding:10px 0;font-size:14px;font-weight:700;color:#dfe5f0;text-decoration:underline;text-underline-offset:3px}
+.p7 .p7-key{display:none;gap:8px;margin-top:4px} .p7 .p7-key.on{display:flex} .p7 .p7-key .inp{min-width:0}
+.p7 .p7-own{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 0 4px}
+.p7 .p7-kv{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.26);border-radius:12px;padding:10px 10px 10px 14px} .p7 .p7-kv code{flex:1;min-width:0;background:none;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+@media (max-width:560px){
+  #plusModal{padding:0;align-items:flex-end} #plusCard.p7{border-radius:22px 22px 0 0;max-height:94dvh!important}
+  .p7 .p7-top{padding:20px 18px 14px} .p7 .p7-top h2{font-size:20px} .p7 .p7-mid{padding:4px 18px 10px} .p7 .p7-l{grid-template-columns:1fr} .p7 .p7-ft{padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+  .p7 .p7-buy{gap:12px} .p7 .p7-pr b{font-size:21px} .p7 .p7-buy .btn{padding:0 12px;font-size:15.5px}
+}
+/* Двоє біля дошки */
+#duo{position:fixed;inset:0;z-index:26;pointer-events:none;display:none} #duo.open{display:block}
+body.duo :is(#top,#tools,#props,#zoom,#selbar,#symbols,#symToggle,#mini,#strip,#slidebar,#apBar,#dockPill,#zenExit,#emptyHint,#instCard,#boxDrawer){display:none!important}
+#duo .dv{position:absolute;top:72px;bottom:0;left:50%;border-left:2.5px dashed rgba(120,132,155,.55)}
+#duo .dt{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:16px;background:var(--glass);box-shadow:0 10px 30px -10px rgba(10,16,34,.5);pointer-events:auto}
+#duo .dt button{height:48px;padding:0 18px;border-radius:12px;color:#eef1f7;font-weight:800;font-size:15px;white-space:nowrap} #duo .dt button:hover{background:rgba(255,255,255,.1)} #duo .dt .go{background:linear-gradient(180deg,#34c987,#1d9a62);color:#fff}
+#duo .db{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:4px;padding:7px;border-radius:20px;background:var(--glass);box-shadow:0 10px 30px -10px rgba(10,16,34,.5);pointer-events:auto;transform:translateX(-50%)}
+#duo .db[data-s="0"]{left:25%} #duo .db[data-s="1"]{left:75%}
+#duo .db button{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#dfe5f0;flex:none} #duo .db i{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.35)} #duo .db button.on{background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 2px #fff} #duo .db svg{width:28px;height:28px}
+@media (max-width:1000px){ #duo .db{flex-wrap:wrap;width:min(44vw,300px);justify-content:center} #duo .db button{width:48px;height:48px} #duo .db i{width:24px;height:24px} }
+/* Таблиця */
+.tb-pick{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:372px;touch-action:none;user-select:none;-webkit-user-select:none} .tb-pick i{aspect-ratio:1.35;border-radius:6px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer} .tb-pick i.on{background:rgba(47,191,127,.55);box-shadow:inset 0 0 0 1.5px #5fe0a6}
+.tb-n{font-weight:800;color:#fff;font-size:17px;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.tb-w{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start} .tb-t{display:grid;gap:8px} .tb-t h4{margin:0 0 2px;font-size:14px;color:#fff} .tb-t .btn{height:auto;min-height:46px;padding:9px 14px;justify-content:flex-start;text-align:left}
+@media (max-width:620px){ .tb-w{grid-template-columns:1fr} .tb-pick{max-width:none} }
+.bk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.05)} .bk-row span{flex:1;min-width:190px;font-size:13.5px;line-height:1.45;color:#c4cbd8} .bk-row b{display:block;font-size:14.5px}
+#wModal.ontop{z-index:42}
 </style>
 </head>
 <body>
@@ -1124,7 +1169,7 @@ body.dockhide #apBar,body.zen #apBar{bottom:calc(max(14px,env(safe-area-inset-bo
 
 <div class="modal" id="aboutModal"><div class="card">
   <h2><span style="color:#f2b134">LAB</span>Board</h2>
-  <p class="sub">Проєкт LAB Богдана Завидовського · версія 2.6</p>
+  <p class="sub">Проєкт LAB Богдана Завидовського · версія 2.7</p>
   <p>Легка дошка для уроків, репетиторства й навчання. <b>Працює без інтернету</b> — усе зберігається на цьому пристрої автоматично.</p>
   <p><b>Як встановити:</b> у Chrome / Edge — «Меню → Встановити LABBoard»; на iPhone / iPad — Safari → «Поділитися» → «На початковий екран».</p>
   <p><b>Жести:</b> один палець / стилус — писати; два пальці — рухати й масштабувати дошку. Якщо пишете стилусом, дотики долонею ігноруються.</p>
@@ -1237,6 +1282,7 @@ const ICONS={
  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
  paper:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18M16 3v18" opacity=".55"/>',
  fs:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+ grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/>',
  fit:'<path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>',
  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
@@ -1571,14 +1617,18 @@ function drawMono(c,o){
 function drawInk(c,o){
   const g=o._ink&&o._ink.n===o.p.length?o._ink:inkOutline(o);
   if(Object.isFrozen(o)===false&&!o._ink) Object.defineProperty(o,'_ink',{value:g,enumerable:false,writable:true,configurable:true}); else if(o._ink) o._ink=g;
-  const {pts,W,lf,rt,dirs,n}=g; c.fillStyle=chalkPaint(c,o.c); c.beginPath(); c.moveTo(lf[0][0],lf[0][1]);
+  c.fillStyle=chalkPaint(c,o.c); if(typeof PdfCtx==='undefined'||!(c instanceof PdfCtx)){ if(!g.path){ g.path=new Path2D(); inkPath(g.path,g); } c.fill(g.path); return; }
+  c.beginPath(); inkPath(c,g); c.fill();
+}
+function inkPath(c,g){
+  const {pts,W,lf,rt,dirs,n}=g; c.moveTo(lf[0][0],lf[0][1]);
   for(let i=1;i<n-1;i++) c.quadraticCurveTo(lf[i][0],lf[i][1],(lf[i][0]+lf[i+1][0])/2,(lf[i][1]+lf[i+1][1])/2);
   c.lineTo(lf[n-1][0],lf[n-1][1]);
   c.arc(pts[n-1][0],pts[n-1][1],W[n-1],dirs[n-1]+Math.PI/2,dirs[n-1]-Math.PI/2,true);
   for(let i=n-2;i>0;i--) c.quadraticCurveTo(rt[i][0],rt[i][1],(rt[i][0]+rt[i-1][0])/2,(rt[i][1]+rt[i-1][1])/2);
   c.lineTo(rt[0][0],rt[0][1]);
   c.arc(pts[0][0],pts[0][1],W[0],dirs[0]-Math.PI/2,dirs[0]-Math.PI*1.5,true);
-  c.closePath(); c.fill();
+  c.closePath();
 }
 function arrowHead(c,o){
   const a=Math.atan2(o.y2-o.y1,o.x2-o.x1), L=Math.max(14,o.w*4.2), s=0.45;
@@ -2037,6 +2087,8 @@ cvs.addEventListener('pointerdown',e=>{
     action={kind:'shape',o:{id:newId(),t:{line:'l',arrow:'a',rect:'r',ellipse:'e'}[t],x1:sx,y1:sy,x2:sx,y2:sy,c:st.color,w:curSize(),ls:(t==='arrow'?'solid':st.lineStyle),...(st.shapeFill&&(t==='rect'||t==='ellipse')?{fl:st.shapeFill}:{})},ox:sx,oy:sy};
   } else if(t==='eraser'&&st.eraserMode==='lasso'){
     action={kind:'lasso',pts:[[wx,wy]]}; req();
+  } else if(t==='eraser'&&st.eraserMode==='point'){
+    startCut(wx,wy); req();
   } else if(t==='eraser'){
     st.erasing=new Set(); action={kind:'erase'}; eraseAt(wx,wy); invalidate();
   } else if(t==='laser'){
@@ -2137,7 +2189,7 @@ function endPointer(e){
   action=null; cvs.classList.remove('c-grabbing');
   const p=page(), v=p.view;
   if(a.kind==='pan'){ startGlide(a); scheduleSave(); return; }
-  if(a.kind==='draw'){ clearTimeout(a.lpT); clearTimeout(a.smT); pushHistory(); p.objects=[...p.objects,a.o]; changed(); afterStroke(a.o); }
+  if(a.kind==='draw'){ clearTimeout(a.lpT); clearTimeout(a.smT); const clean=!sceneDirty; pushHistory(); p.objects=[...p.objects,a.o]; changed(); if(clean&&!isHidden(a.o)){ sctx.setTransform(DPR*v.s,0,0,DPR*v.s,-v.x*v.s*DPR,-v.y*v.s*DPR); drawObj(sctx,a.o); sceneDirty=false; drawMini(); } afterStroke(a.o); }
   else if(a.kind==='smart'){ pushHistory(); p.objects=[...p.objects,a.o]; changed(); }
   else if(instrEnd(a)){}
   else if(a.kind==='shape'){ const o=a.o; if(Math.hypot(o.x2-o.x1,o.y2-o.y1)>2/v.s){
@@ -2386,6 +2438,7 @@ $('#bgInput').addEventListener('change',e=>{ if(e.target.files[0]){ st.nextBg=tr
 function openImgMenu(){ commitText(); const btn=document.querySelector('[data-tool="image"]'); openMenu($('#imgMenu'),btn,true); }
 $('#imgInput').addEventListener('change',e=>{ insertImageFile(e.target.files[0]); e.target.value=''; });
 document.addEventListener('paste',e=>{
+  if(e.target&&e.target.id==='labpay') return;   // поля вікна купівлі
   const pt=e.target; if(pt&&pt.closest&&(pt.closest('input,textarea,select,[contenteditable="true"]'))) return;   // у поле (ключ, адреса сервера, назва) — звичайна вставка
   { const kt=(e.clipboardData&&e.clipboardData.getData('text/plain')||'').replace(/\s+/g,'');
     if(/^KL1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(kt)){ e.preventDefault();   // вставили ключ Функціоналу+ просто на дошку — активуємо, а не пишемо текстом
@@ -2468,7 +2521,7 @@ function updateProps(){
     h+=`<label class="sw cc ${custom?'on':''}" title="Свій колір" style="--c:${custom?dotCol(st.color):'#888'}"><i style="background:${custom?st.color:'transparent'}"></i><input type="color" id="customColor" value="${/^#[0-9a-f]{6}$/i.test(st.color)?st.color:'#1a1a2e'}"></label></div>`;
   }
   if(t==='pen'){ const mono=st.penMode==='mono'; h+=`<div class="well seg2 ${mono?'r':''}"><i class="knob"></i><button class="pmBtn ${!mono?'on':''}" data-pm="ink" title="Перо — товщина залежить від натиску й швидкості"><svg viewBox="0 0 40 16"><path d="M3 11c6-9 10 5 16-2s9-4 18-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1"/><path d="M3 11c6-9 10 5 16-2s9-4 18-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" stroke-dasharray="0 9 14 40"/></svg><span>Перо</span></button><button class="pmBtn ${mono?'on':''}" data-pm="mono" title="Ручка — рівна товщина"><svg viewBox="0 0 40 16"><path d="M3 11c6-9 10 5 16-2s9-4 18-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/></svg><span>Ручка</span></button></div>`; }
-  if(t==='eraser'){ h+=`<div class="well"><button class="smBtn ${st.eraserMode!=='lasso'?'on':''}" data-em="brush" title="Стирати, ведучи гумкою"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11c5-6 9 4 14-2s9-4 16-5"/></svg><span>Гумка</span></button><button class="smBtn ${st.eraserMode==='lasso'?'on':''}" data-em="lasso" title="Обведіть — і все всередині зникне"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.5"><ellipse cx="20" cy="8" rx="15" ry="6"/></svg><span>Ласо</span></button></div>`; }
+  if(t==='eraser'){ h+=`<div class="well"><button class="smBtn ${st.eraserMode!=='lasso'&&st.eraserMode!=='point'?'on':''}" data-em="brush" title="Торкнулися — весь штрих зникає"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11c5-6 9 4 14-2s9-4 16-5"/></svg><span>Штрихом</span></button><button class="smBtn ${st.eraserMode==='point'?'on':''}" data-em="point" title="Стирає лише там, де провели. Друкований текст, фігури й картинки не зачіпає"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 11c4-5 6-1 10-3M27 7c4-2 6-1 10-3"/><circle cx="20" cy="8" r="4.5"/></svg><span>Точкова</span></button><button class="smBtn ${st.eraserMode==='lasso'?'on':''}" data-em="lasso" title="Обведіть — і все всередині зникне"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.5"><ellipse cx="20" cy="8" rx="15" ry="6"/></svg><span>Ласо</span></button></div>`; }
   if(t==='pen'){ h+=`<div class="well"><button class="smBtn ${CFG.smart!==false?'on':''}" data-sm="1" title="Розумні фігури: намалюйте коло, трикутник чи стрілку й на мить затримайте перо"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M17 13.5 22 3l5 10.5z"/><rect x="30" y="3" width="8" height="10.5" rx="1"/></svg><span>Фігури</span></button></div>`; }
   if(k==='text'){ h+=`<div class="well"><button class="tfBtn ${st.textFont!=='h'&&st.textFont!=='p'?'on':''}" data-tf="s" title="Звичайний шрифт">Аа</button><button class="tfBtn hand ${st.textFont==='h'?'on':''}" data-tf="h" title="Рукописний шрифт">Аа</button><button class="tfBtn prop ${st.textFont==='p'?'on':''}" data-tf="p" title="Каліграфічний пропис — для початкової школи">Аа</button></div><div class="well"><button class="tfBtn ${chemOn()?'on':''}" data-chem="1" title="Хімічні формули автоматично: H2SO4 → H₂SO₄, -> → стрілка">H₂O</button></div>`; }
   if(k==='shape'&&st.tool==='line'&&CFG.profile==='phil'){
@@ -2487,7 +2540,7 @@ function updateProps(){
   box.innerHTML=h;
 }
 $('#props').addEventListener('click',e=>{
-  const emb=e.target.closest('[data-em]'); if(emb){ st.eraserMode=emb.dataset.em; LS.set('kreida-erm',st.eraserMode); updateProps(); toast(st.eraserMode==='lasso'?'Ласо: обведіть непотрібне — і воно зникне':'Звичайна гумка'); return; }
+  const emb=e.target.closest('[data-em]'); if(emb){ st.eraserMode=emb.dataset.em; LS.set('kreida-erm',st.eraserMode); updateProps(); toast(st.eraserMode==='lasso'?'Ласо: обведіть непотрібне — і воно зникне':st.eraserMode==='point'?'Точкова: стирає лише там, де провели. Текст і картинки лишаються':'Штрихом: торкнулися — весь штрих зник'); return; }
   const chb=e.target.closest('[data-chem]'); if(chb){ CFG.chem=!chemOn(); saveCfg(); updateProps(); toast(chemOn()?'H₂O Формули форматуються самі: H2SO4 → H₂SO₄':'Автоформат формул вимкнено'); return; }
   const smb=e.target.closest('[data-sm]'); if(smb){ CFG.smart=CFG.smart===false; saveCfg(); updateProps(); toast(CFG.smart!==false?'◯ Розумні фігури увімкнено: намалюйте й на мить затримайте перо':'Розумні фігури вимкнено — малюєте як є'); return; }
   const gsb=e.target.closest('[data-gs]'); if(gsb){ CFG.gridSnap=CFG.gridSnap===false; saveCfg(); updateProps(); toast(CFG.gridSnap!==false?'🧲 Фігури прилипають до клітинок':'Фігури малюються вільно'); return; }
@@ -2898,7 +2951,7 @@ function saveLessonFile(){ commitText(); download(new Blob([serial()],{type:'app
 function openLessonFile(f){
   const rd=new FileReader();
   rd.onload=()=>{ try{
-    const d=JSON.parse(rd.result); if(d.app!=='KreidaLAB'||!Array.isArray(d.pages)) throw 0;
+    const d=JSON.parse(rd.result); if(d.app==='LABBoardBackup'){ restoreBackup(d); return; } if(d.app!=='KreidaLAB'||!Array.isArray(d.pages)) throw 0;
     const pages=d.pages.map(q=>mkPage({...q,id:null}));
     const at=st.cur+1; st.pages.splice(at,0,...pages); goPage(at); toast(`Додано ${pages.length} стор. з файлу`);
   }catch(_){ toast('Це не файл уроку LABBoard'); } };
@@ -3279,7 +3332,7 @@ const ILL_TEAM=`<svg viewBox="0 0 280 150"><defs><linearGradient id="itb" x1="0"
 <path d="M64 62q14-6 22-12M218 96q-6-6-10-14" stroke="#f2b134" stroke-width="2" stroke-dasharray="3 4" fill="none" opacity=".8"/></svg>`;
 
 /* ---------- Функціонал+ (ліцензія) ---------- */
-const BUY_URL="https://t.me/zavydovsky_lab_bot?start=lb";          // ← посилання, де купують «Функціонал+» (наприклад, ваш Telegram-бот або сторінка оплати)
+const BUY_URL="https://t.me/zavydovsky_lab_bot?start=lb_buy";          // ← посилання, де купують «Функціонал+» (наприклад, ваш Telegram-бот або сторінка оплати)
 const LICENSE_JWK={"kty": "EC", "x": "HiYnEh7DeqmJNfhjMl38QIaPjOMYC3HtR-wzSTqrkIQ", "y": "h4RpUv6zl9dNzspFBCcbOR1QGb-QmklWiTOZKgdADFE", "crv": "P-256"};
 const PLUS={active:false,name:'',dev:false};
 const b64uDec=s=>{ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); };
@@ -3303,16 +3356,16 @@ async function licCall(q){ const ctl=new AbortController(); const t=setTimeout((
   try{ const r=await fetch(LIC_API+'?'+new URLSearchParams(q),{cache:'no-store',signal:ctl.signal}); clearTimeout(t); return await r.json(); }catch(_){ clearTimeout(t); return null; } }
 const LIC_MSG={bound:'Ключ уже активовано на '+LIC_SEATS+' пристроях. Звільнити місця: бот @zavydovsky_lab_bot → «Мої покупки» → «Звільнити пристрої».',
   blocked:'Цей ключ заблоковано. Напишіть @zavydovsky.', key:'Ключ не підходить — перевірте, чи скопійовано повністю.', busy:'Сервер активації зайнятий — спробуйте за хвилину.'};
-async function activateKey(k){
+async function activateKey(k,quiet){
   k=String(k||'').replace(/\s+/g,''); const p=await verifyKey(k);
   if(!p){ toast(LIC_MSG.key); return false; }
-  if(!p.id){ LS.set('kreida-key',k); PLUS.active=true; PLUS.name=p.n; applyPlusUI(); buildSymbols(); openPlus(); toast('✦ Функціонал+ активовано. Дякуємо!'); return true; }
+  if(!p.id){ LS.set('kreida-key',k); PLUS.active=true; PLUS.name=p.n; applyPlusUI(); buildSymbols(); if(quiet) return true; openPlus(); toast('✦ Функціонал+ активовано. Дякуємо!'); return true; }
   toast('Активую ключ…');
   const dev=devId(), j=await licCall({lb:'act',key:k,dev:dev,dn:devName()});
   if(!j){ toast('Для першої активації потрібен інтернет. Під’єднайтеся й натисніть «Активувати» ще раз.'); return false; }
   if(!j.ok||!j.tok||!(await verifyTok(j.tok,p.id,dev))){ toast(LIC_MSG[j&&j.r]||'Не вдалося активувати ключ. Напишіть @zavydovsky.'); return false; }
   LS.set('kreida-key',k); LS.set('kreida-tok',j.tok); LS.set('kreida-chk',String(Date.now()));
-  PLUS.active=true; PLUS.name=p.n; applyPlusUI(); buildSymbols(); openPlus(); toast('✦ Функціонал+ активовано'+(j.n?' ('+j.n+' з '+LIC_SEATS+' пристроїв)':'')+'. Дякуємо!'); return true;
+  PLUS.active=true; PLUS.name=p.n; applyPlusUI(); buildSymbols(); if(quiet) return true; openPlus(); toast('✦ Функціонал+ активовано'+(j.n?' ('+j.n+' з '+LIC_SEATS+' пристроїв)':'')+'. Дякуємо!'); return true;
 }
 async function loadPlus(){ if(PLUS.dev){ applyPlusUI(); return; } const k=LS_get('kreida-key',''); if(!k) return; const p=await verifyKey(k); if(!p){ applyPlusUI(); return; }
   if(!p.id){ PLUS.active=true; PLUS.name=p.n; applyPlusUI(); return; }
@@ -3331,7 +3384,7 @@ function applyPlusUI(){
   const w=document.querySelector('#logo .word'); if(w&&!w.querySelector('.plus-chip')&&PLUS.active) w.insertAdjacentHTML('beforeend','<span class="plus-chip">PLUS</span>');
   const it=$('#plusItem'); if(it) it.lastChild.textContent=PLUS.active?'Функціонал+ активовано ✓':'Функціонал+ · 199 грн назавжди';
 }
-const PLUS_FEAT={tools:'Таймер, «Хто відповідає?», калькулятор',quiz:'Тести, «Правда/неправда», «Знайди пару», пропуски, картки-слова',instr:'Лінійка з магнітом, транспортир і циркуль',graph:'Графіки з повзунками a, b, c',ptable:'Таблиця Менделєєва',solub:'Таблиця розчинності',lesson:'Спільний урок: пишуть і учні (свій сервер)',play:'Відтворення ходу розв\'язку',screen:'Знімок екрана одним кліком',papers:'Коса лінія, міліметрівка, координати, крейдяна й темна дошки',kits:'Усі набори символів',export:'Експорт без підпису «Створено в LABBoard»',pdf:'PDF підручника чи аркуша як фон — пишіть поверх',record:'Мікровідео: запис дошки з вашим голосом',mol:'Конструктор молекул: кулясто-стрижневі моделі',slides:'Кадри-слайди: презентація прямо на дошці',show:'Шторка й прожектор',library:'Бібліотека уроків без обмежень',summary:'Підсумок вправ: хто що відповів, експорт у таблицю'};
+const PLUS_FEAT={duo:'Двоє біля дошки: пишуть водночас',tools:'Таймер, «Хто відповідає?», калькулятор',quiz:'Тести, «Правда/неправда», «Знайди пару», пропуски, картки-слова',instr:'Лінійка з магнітом, транспортир і циркуль',graph:'Графіки з повзунками a, b, c',ptable:'Таблиця Менделєєва',solub:'Таблиця розчинності',lesson:'Спільний урок: пишуть і учні (свій сервер)',play:'Відтворення ходу розв\'язку',screen:'Знімок екрана одним кліком',papers:'Коса лінія, міліметрівка, координати, крейдяна й темна дошки',kits:'Усі набори символів',export:'Експорт без підпису «Створено в LABBoard»',pdf:'PDF підручника чи аркуша як фон — пишіть поверх',record:'Мікровідео: запис дошки з вашим голосом',mol:'Конструктор молекул: кулясто-стрижневі моделі',slides:'Кадри-слайди: презентація прямо на дошці',show:'Шторка й прожектор',library:'Бібліотека уроків без обмежень',summary:'Підсумок вправ: хто що відповів, експорт у таблицю'};
 function requirePlus(f){ if(PLUS.active) return true; openPlus(f); return false; }
 function openPlus(focus){
   const card=$('#plusCard'); openModal('#plusModal');
@@ -4160,6 +4213,7 @@ async function boot(){
   await splashP;
   let first=true; try{ first=!localStorage.getItem('kreida-hi'); localStorage.setItem('kreida-hi','1'); }catch(_){}
   const hm=location.hash.match(/r=(\d{4,8})/);
+  if(!hm) await askBought();
   if(hm){ history.replaceState(null,'',location.pathname+location.search); renderLesson(hm[1]); openModal('#lessonModal'); }
   else { let act=null; try{ act=JSON.parse(localStorage.getItem('kreida-active')||'null'); }catch(_){}
     if(act&&Date.now()-act.ts<3*3600e3) Sync.start(act.room,'teacher',true);
@@ -4629,7 +4683,7 @@ const COACH=[
   {t:'Тест, що перевіряє сам',d:'Торкніться відповіді — картка одразу покаже, чи правильно. На спільному уроці ви бачите, хто з учнів що відповів.',plus:1},
   {t:'Шторка',d:'Відповідь сховано. Потягніть ручку шторки вниз — і відкривайте поступово, рядок за рядком.',plus:1,on:()=>{ toggleCurtain(true,true); const a=page().objects.find(o=>o.t==='x'&&o.v.startsWith('✓ клітинна')); if(a){ const y=toScreen(a.x,a.y)[1]; $('#curtain').style.top=Math.max(80,y-14)+'px'; } }},
   {t:'Ваша черга',d:'Права кнопка мишки чи утримання пера — кругове меню. Ctrl+K — пошук будь-чого. Спробуйте намалювати клітину в рамці.',on:()=>{ setTool('pen'); setColor(isDark(page().board)?'#ffffff':'#1a1a2e'); }},
-  {t:'Готово! 🎉',d:'Тепер ви знаєте головне. Тести, кадри й шторка — у Функціоналі+ (199 грн назавжди). Демо завжди можна відкрити знову: Меню → «Демо-урок».',last:1}
+  {t:'Готово! 🎉',d:'Тепер ви знаєте головне. Тести, кадри й шторка — у Функціоналі+ (199 грн назавжди, купити можна просто тут). Демо завжди можна відкрити знову: Меню → «Демо-урок».',last:1}
 ];
 let coachStep=-1;
 function startDemo(){
@@ -4821,7 +4875,7 @@ function shareLesson(data,name,pages){
   $('#shGo').onclick=async()=>{ const nm=$('#shName').value.trim()||name, au=$('#shAuthor').value.trim(); if(au) LS.set('kreida-name',au); $('#shGo').disabled=true; $('#shGo').textContent='Створюю…';
     let r; try{ r=await fetch(base+'/share',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:nm,author:au,pages,data})}); }catch(_){ toast('Немає зв\'язку з сервером'); $('#shGo').disabled=false; $('#shGo').textContent='Створити посилання'; return; }
     if(r.status===413){ toast('Урок завеликий для посилання (понад 20 МБ). Надішліть файлом'); $('#shGo').disabled=false; return; }
-    if(!r.ok){ card.innerHTML=`<h2>Потрібне оновлення сервера</h2><p class="sub">Ваш сервер LABBoard ще не вміє зберігати уроки за посиланням. Оновіть копію на GitHub: ваш репозиторій labboard → «Sync fork» → «Update branch». Cloudflare перезбере все за хвилину.</p><div class="row"><button class="btn" id="shFile3">Надіслати файлом</button><button class="btn pri" data-close>Зрозуміло</button></div>`; $('#shFile3').onclick=()=>{ $('#wModal').classList.remove('open'); shareFileFallback(data,nm); }; return; }
+    if(!r.ok){ card.innerHTML=`<h2>Потрібне оновлення сервера</h2><p class="sub">Ваш сервер LABBoard ще не вміє зберігати уроки за посиланням. Оновіть копію на GitHub: найпростіше розгорнути її наново кнопкою Deploy to Cloudflare у репозиторії LABBoard.</p><div class="row"><button class="btn" id="shFile3">Надіслати файлом</button><button class="btn pri" data-close>Зрозуміло</button></div>`; $('#shFile3').onclick=()=>{ $('#wModal').classList.remove('open'); shareFileFallback(data,nm); }; return; }
     const j=await r.json(), link=base+'/#l='+j.id; let my=[]; try{ my=JSON.parse(LS.get('kreida-shares','[]')); }catch(_){} my.unshift({id:j.id,key:j.key,name:nm,ts:Date.now()}); LS.set('kreida-shares',JSON.stringify(my.slice(0,200)));
     const msg=`Урок «${nm}» у LABBoard${au?'. Автор: '+au:''}`;
     card.innerHTML=`<h2>✅ Посилання готове</h2><p class="sub">${esc(msg)}</p>
@@ -5011,7 +5065,7 @@ function renderHub(){
   $('#hub').innerHTML=`<button class="hub-search" id="hubSearch">${svg('search')}<span>Знайти дію чи штамп…</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
     <div class="hub-grid">${HUB.map(s=>{ const its=s.items.filter(([a])=>!(stud&&TEACHER_ONLY_ACT.has(a))&&!(a==='install'&&!installEvt)); if(!its.length) return '';
       return `<section><h4>${svg(s.ic)}${s.t}</h4>${its.map(([a,ic,n,k,pl])=>`<button data-ha="${a}">${svg(ic)}<span>${n}</span>${pl&&!plus?'<i class="plus-chip">PLUS</i>':k?`<kbd>${k}</kbd>`:''}</button>`).join('')}</section>`; }).join('')}</div>
-    <div class="hub-foot"><button data-ha="plus" class="hf ${plus?'ok':'buy'}">${plus?'✦ Функціонал+ активовано':'✦ Функціонал+ · 199 грн назавжди'}</button><button data-ha="server" class="hf"><i class="dot ${srv?'':'wait'}"></i>${srv?'Сервер підключено':'Свій сервер не підключено'}</button><span class="hv">LABBoard 2.6 · проєкт LAB</span></div>`;
+    <div class="hub-foot"><button data-ha="plus" class="hf ${plus?'ok':'buy'}">${plus?'✦ Функціонал+ активовано':'✦ Функціонал+ · 199 грн назавжди'}</button><button data-ha="server" class="hf"><i class="dot ${srv?'':'wait'}"></i>${srv?'Сервер підключено':'Свій сервер не підключено'}</button><span class="hv">LABBoard 2.7 · проєкт LAB</span></div>`;
 }
 function toggleHub(on){ const h=$('#hub'), v=on!==undefined?on:!h.classList.contains('open'); hideMenus(); closeRadial(); if(v){ commitText(); renderHub(); } h.classList.toggle('open',v); $('#menuBtn').classList.toggle('on',v); }
 $('#menuBtn').onclick=e=>{ e.stopPropagation(); toggleHub(); };
@@ -5107,7 +5161,7 @@ async function linkVideo(blob,btn){
   btn.disabled=true; btn.textContent='Завантажую…';
   try{ const r=await fetch(SYNC_BASE+'/media',{method:'POST',headers:{'content-type':blob.type},body:blob}); if(!r.ok) throw r.status; const j=await r.json(), link=SYNC_BASE+'/m/'+j.id;
     try{ await navigator.clipboard.writeText(link); }catch(_){} btn.textContent='✓ Посилання скопійовано'; toast('Посилання на відео скопійовано — вставте в чат класу'); btn.dataset.link=link; }
-  catch(e){ btn.disabled=false; btn.textContent='🔗 Скопіювати посилання'; toast(e===404||e===405?'Сервер старої версії — оновіть копію на GitHub (Sync fork)':'Не вдалося завантажити відео'); }
+  catch(e){ btn.disabled=false; btn.textContent='🔗 Скопіювати посилання'; toast(e===404||e===405?'Сервер старої версії — розгорніть LABBoard наново':'Не вдалося завантажити відео'); }
 }
 addEventListener('beforeunload',e=>{ const live=REC.on||(Sync.role==='teacher'&&Sync.open&&Sync.peers.some(p=>p.role==='student'))||(Sync.role==='student'&&Sync.open&&!Sync.ended);
   if(live){ e.preventDefault(); e.returnValue='Йде запис або урок. Точно закрити?'; return e.returnValue; } });
@@ -5123,7 +5177,7 @@ const ONLINE_ACT=new Set(['share','server','plus']);
 if(EDITION==='school') document.body.classList.add('ed-school');
 { const _rh=renderHub; renderHub=function(){ _rh(); if(EDITION!=='school') return; const h=$('#hub');
     h.querySelectorAll('[data-ha]').forEach(b=>{ if(ONLINE_ACT.has(b.dataset.ha)&&b.closest('.hub-grid')) b.remove(); });
-    const f=h.querySelector('.hub-foot'); if(f) f.innerHTML='<button class="hf buy" id="hubFb">💬 Відгук тестувальника</button><span class="hf" style="background:none;color:#f5cf7c">🧪 Тестова версія для вчителів ліцею</span><span class="hv">LABBoard 2.6 · школа</span>';
+    const f=h.querySelector('.hub-foot'); if(f) f.innerHTML='<button class="hf buy" id="hubFb">💬 Відгук тестувальника</button><span class="hf" style="background:none;color:#f5cf7c">🧪 Тестова версія для вчителів ліцею</span><span class="hv">LABBoard 2.7 · школа</span>';
     const fb=$('#hubFb'); if(fb) fb.onclick=()=>{ toggleHub(false); openFeedback(); }; }; }
 { const _cl=cmdList; cmdList=function(){ const L=_cl(); if(EDITION!=='school') return L; const bad=/сервер|Поділитися уроком|спільний урок|Роздати завдання|Огляд робіт|Хто що написав|Підсумок вправ|Функціонал\+/i; const out=L.filter(c=>!bad.test(c.name)); out.push({name:'Відгук тестувальника',run:openFeedback,em:'💬',ic:'',gr:'Довідка',kw:'помилка ідея баг',key:''}); return out; }; }
 { const _os=openSettings; openSettings=function(){ _os(); if(EDITION!=='school') return; const a=$('#wCard .set-acc'); if(a) a.innerHTML='<button class="btn pri" id="setFb">💬 Відгук тестувальника</button><button class="btn" id="setKeys2">⌨ Гарячі клавіші</button>'; const x=$('#setFb'); if(x) x.onclick=openFeedback; const k=$('#setKeys2'); if(k) k.onclick=openKeys; }; }
@@ -5141,7 +5195,7 @@ function openFeedback(){
   $('#fbSend').onclick=async()=>{ const t=$('#fbText').value.trim(); if(!t){ $('#fbText').focus(); toast('Напишіть кілька слів'); return; } const nm=$('#fbName').value.trim(); if(nm) LS.set('kreida-name',nm);
     const ua=navigator.userAgent, dev=/iPad|iPhone/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'macOS':/CrOS/.test(ua)?'ChromeOS':'інше';
     const br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'?';
-    const msg=`#LABBoard_тест ${kind}\n${t}\n\n— ${nm||'вчитель ліцею'}\nВерсія: 2.6 ${EDITION||'повна'} · ${dev}, ${br} · екран ${screen.width}×${screen.height} (вікно ${innerWidth}×${innerHeight})${matchMedia('(display-mode: standalone)').matches?' · встановлено':''}${navigator.maxTouchPoints>0?' · сенсор':''}`;
+    const msg=`#LABBoard_тест ${kind}\n${t}\n\n— ${nm||'вчитель ліцею'}\nВерсія: 2.7 ${EDITION||'повна'} · ${dev}, ${br} · екран ${screen.width}×${screen.height} (вікно ${innerWidth}×${innerHeight})${matchMedia('(display-mode: standalone)').matches?' · встановлено':''}${navigator.maxTouchPoints>0?' · сенсор':''}`;
     try{ await navigator.clipboard.writeText(msg); }catch(_){}
     window.open('https://t.me/zavydovsky_lab_bot','_blank','noopener'); $('#wModal').classList.remove('open'); toast('Відгук скопійовано — вставте його в бот і надішліть 🙏'); };
 }
@@ -5173,7 +5227,7 @@ if(EDITION==='school'){ COACH[COACH.length-1].d='Тепер ви знаєте г
     d.innerHTML=`<div class="el-card"><div class="el-ic">🧪</div><h2>Тестування LABBoard завершено</h2><p>Дякуємо, що були серед перших! Тестова версія працювала до ${dEnd}. Ваші відгуки вже допомагають зробити дошку кращою.</p>
       <p class="el-sub">Ваші уроки нікуди не зникли — збережіть їх, щоб відкрити в повній версії LABBoard.</p>
       <div class="el-row"><button class="btn" id="elSave">💾 Зберегти мої уроки (.labboard)</button><button class="btn" id="elPdf">📄 Зберегти як PDF</button></div>
-      <a class="btn pri big" href="https://t.me/zavydovsky_lab_bot" target="_blank" rel="noopener">Отримати повну версію LABBoard</a></div>`;
+      <a class="btn pri big" href="https://labboard.b-zavydovskyi.workers.dev/#buy" target="_blank" rel="noopener">Повна версія назавжди, 199 грн</a></div>`;
     document.body.appendChild(d); $('#elSave').onclick=()=>saveLessonFile(); $('#elPdf').onclick=()=>exportPDF(); }
   function check(){ const t=now(); if(t>EXP){ lock(); return; } const left=Math.ceil((EXP-t)/864e5);
     if(left<=7){ const k='kreida-expwarn-'+new Date(t).toDateString(); if(!LS_get(k,'')){ LS.set(k,'1'); toast(`🧪 Тестова версія працює до ${dEnd} (залишилось ${left} дн.). Збережіть важливі уроки у файл`); } } }
@@ -5426,6 +5480,289 @@ layoutUI=function(){
   const m=$('#mini'), zr=z.getBoundingClientRect(); m.style.right=((innerWidth-zr.right)/Z)+'px';
   if(zr.top<innerHeight/2){ m.style.top=((zr.bottom+10)/Z)+'px'; m.style.bottom='auto'; } else { m.style.bottom=((innerHeight-zr.top+10)/Z)+'px'; m.style.top='auto'; }
 };
+
+/* QR: qrcode-generator 1.4.4, (c) Kazuhiko Arase, MIT */
+const LABQR=(()=>{var define,exports,module;var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});;return qrcode;})();
+/* LABPay 1.2.1 (вікно «Інші пристрої» більше не перевіряє старе замовлення; before() — застереження перед оплатою; екран «Інші пристрої»: LABPay.devices(ключ); статус: параметр code замість c, бо c зарезервував Google) — купівля просто в додатку LAB: ім’я → оплата в банку → повна версія відкривається сама.
+   Залежність одна: бот LAB v11.1+ (адреса CFG.api). Якщо сервер не відповідає, веде в Telegram, як раніше.
+   Підключення: LABPay.setup({p,app,price,accent,label,ph,check,activate,tg}) → LABPay.open()                         */
+const LABPay=(()=>{
+ const API='https://script.google.com/macros/s/AKfycbzTYieidu13rn45sAqpw-yn48qiieOs6m95PfFpBYhtDFfflKJojfFXEgSqyn8GTB8e/exec',BOT='https://t.me/zavydovsky_lab_bot';
+ let C=null,host=null,R=null,O=null,timer=0,busy=false,back=null,t0=0;
+ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ const K=()=>'labpay_'+C.p;
+ const load=()=>{try{const o=JSON.parse(localStorage.getItem(K())||'null');return o&&o.code&&o.k&&Date.now()-o.ts<14*864e5?o:null;}catch(e){return null;}};
+ const save=o=>{try{o?localStorage.setItem(K(),JSON.stringify(o)):localStorage.removeItem(K());}catch(e){}};
+ const phone=()=>{try{return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700;}catch(e){return false;}};
+ const ios=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const standalone=()=>{try{return navigator.standalone||matchMedia('(display-mode: standalone)').matches;}catch(e){return false;}};
+ const call=(q,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||30000);return fetch((C.api||API)+'?'+Object.keys(q).map(k=>k+'='+encodeURIComponent(q[k])).join('&'),{signal:c.signal}).then(r=>r.json()).finally(()=>clearTimeout(t));};
+ const tgBuy=()=>C.tg||BOT,tgKeep=()=>BOT+'?start=w_'+O.code+'_'+O.k;
+ const CSS=`:host{all:initial}*{box-sizing:border-box}.bg{position:fixed;inset:0;z-index:2147483000;background:rgba(10,8,30,.62);display:flex;align-items:center;justify-content:center;padding:16px;font:17px/1.5 Manrope,Onest,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0B1430}
+.d{background:#fff;border-radius:22px;width:100%;max-width:500px;max-height:calc(100dvh - 32px);overflow:auto;padding:26px;position:relative;outline:0}
+h2{font-size:24px;line-height:1.25;margin:0 44px 6px 0;font-weight:800;text-wrap:balance}p{margin:0 0 14px;color:#44506E}.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:12px;background:#F1F2F8;font-size:24px;line-height:1;cursor:pointer;color:#0B1430}
+label{display:block;font-weight:700;margin:16px 0 6px}input{width:100%;height:54px;border:1.5px solid #C5CADB;border-radius:13px;padding:0 15px;font:inherit;font-size:18px;color:inherit;background:#fff}
+button,a{font:inherit}.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:10px 18px;border:0;border-radius:13px;background:var(--a);color:#fff;font-weight:800;text-decoration:none;text-align:center;cursor:pointer;margin:16px 0 0}.b.o{background:#fff;color:#0B1430;box-shadow:inset 0 0 0 1.5px #C5CADB}.b[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}.e{color:#B4232A;font-weight:700;margin:8px 0 0}.e:empty{display:none}
+.t{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0;border:0;padding:0}.t label{margin:0;border:1.5px solid #C5CADB;border-radius:13px;padding:12px 14px;cursor:pointer;line-height:1.35}.t input{position:absolute;opacity:0;width:1px;height:1px}.t label:has(:checked){border-color:var(--a);box-shadow:inset 0 0 0 1.5px var(--a)}.t label:has(:focus-visible){outline:3px solid var(--a);outline-offset:2px}.t span{display:block;font-weight:500;color:#44506E;font-size:15.5px}
+.q{width:min(270px,74vw);margin:16px auto 6px}.q svg{display:block;width:100%;height:auto}.sum{font-weight:800;color:#0B1430}
+.w{display:flex;gap:12px;align-items:center;background:#F4F5FB;border-radius:14px;padding:13px 15px;margin:18px 0 0;line-height:1.4}.w i{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid #C5CADB;border-top-color:var(--a);animation:s 1s linear infinite}.w.wn{background:#FFF4DC;margin:4px 0 0}.wn .l{padding:6px 0 0;color:#0B1430;font-weight:700}@keyframes s{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.w i{animation-duration:4s}}
+details{margin:14px 0 0}summary{cursor:pointer;font-weight:700;padding:9px 0;min-height:44px}dl{margin:0}dl div{display:flex;gap:10px;align-items:center;border-top:1px solid #E3E6F0;padding:8px 0}dt{width:112px;flex:none;color:#44506E;font-size:15.5px}dd{margin:0;flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;font-size:16px}dl button{flex:none;border:0;background:#EEF0F8;border-radius:10px;min-height:44px;padding:0 13px;cursor:pointer;font-weight:700;font-size:15.5px;color:#0B1430}
+.key{display:block;background:#F4F5FB;border-radius:13px;padding:13px 15px;font:14.5px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;max-height:104px;overflow:auto;margin:12px 0 0;user-select:all}.ok{width:58px;height:58px;border-radius:50%;background:#0F7B46;color:#fff;display:grid;place-items:center;margin:0 0 14px}
+.l{background:none;border:0;padding:10px 0;color:#44506E;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:16px;display:inline-block}@media(max-width:560px){.bg{align-items:flex-end;padding:0}.d{border-radius:22px 22px 0 0;max-height:94dvh;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}}`;
+ const $=s=>R.querySelector(s);
+ const view=h=>{$('.d').innerHTML='<button class="x" aria-label="Закрити">×</button>'+h;$('.x').onclick=close;$('.d').scrollTop=0;const f=$('[data-f]')||$('.d');try{f.focus({preventScroll:true});}catch(e){}};
+ const qrSvg=(t,l)=>{try{const q=LABQR(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x+4} ${y+4}h1v1h-1z`;return `<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="${l||'QR-код для оплати'}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path d="${d}"/></svg>`;}catch(e){return '';}};
+
+ /* C.before() → {text, act, run} або null: наприклад, «спершу додайте на початковий екран» */
+ const warn=()=>{let w=null;try{w=C.before&&C.before();}catch(e){}return w&&w.text?`<div class="w wn"><span>${esc(w.text)}${w.act?`<br><button type="button" class="l" data-w>${esc(w.act)}</button>`:''}</span></div>`:'';};
+ function form(err){
+  const T=C.tiers;view(`<h2>${esc(C.title||'Повна версія')}</h2><p>${T?'Один платіж, без підписки.':`<span class="sum">${esc(C.price)}</span> один раз, без підписки.`}</p>${warn()}<form>
+  ${T?`<fieldset class="t" aria-label="Ліцензія">${T.map((t,i)=>`<label><input type="radio" name="t" value="${esc(t.id)}" ${i?'':'checked'}>${esc(t.name)}, ${esc(t.price)}<span>${esc(t.note||'')}</span></label>`).join('')}</fieldset>`:''}
+  <label for="n">${esc(C.label||'Ім’я та прізвище власника')}</label><input id="n" data-f autocomplete="${C.kind==='class'?'off':'name'}" maxlength="70" placeholder="${esc(C.ph||'Олена Петренко')}">
+  <div data-s hidden><label for="o">Заклад і населений пункт</label><input id="o" maxlength="60" placeholder="Ліцей № 3, м. Краматорськ"><fieldset class="t" aria-label="Як підписати"><label><input type="radio" name="g" value="f" checked>Придбала</label><label><input type="radio" name="g" value="m">Придбав</label></fieldset></div>
+  <p class="e" role="alert">${esc(err||'')}</p><button class="b" type="submit">Перейти до оплати</button></form><a class="l" href="${esc(tgBuy())}" target="_blank" rel="noopener">Оформити в Telegram</a>`);
+  const tier=()=>T?($('input[name=t]:checked')||{}).value:'',sch=()=>{$('[data-s]').hidden=tier()!=='t';};R.querySelectorAll('input[name=t]').forEach(x=>x.onchange=sch);sch();
+  const wb=$('[data-w]');if(wb)wb.onclick=()=>{let w=null;try{w=C.before();}catch(e){}close();if(w&&w.run)w.run();};
+  $('form').oninput=()=>{$('.e').textContent='';};
+  $('form').onsubmit=e=>{e.preventDefault();const n=$('#n').value.replace(/\s+/g,' ').trim(),o=$('#o').value.replace(/\s+/g,' ').trim();
+   if(C.kind==='class'?n.length<3:n.split(' ').length<2){$('.e').textContent=C.kind==='class'?'Напишіть клас і заклад.':'Напишіть ім’я та прізвище.';$('#n').focus();return;}
+   if(tier()==='t'&&o.length<3){$('.e').textContent='Напишіть заклад і населений пункт.';$('#o').focus();return;}
+   make({n,t:tier()||'',o,g:($('input[name=g]:checked')||{}).value||''});};
+ }
+ function make(d){const b=$('.b');b.disabled=true;b.textContent='Готую оплату…';$('.e').textContent='';
+  call({pay:'new',p:C.p,n:d.n,t:d.t,o:d.o,g:d.g}).then(j=>{if(!host)return;
+   if(j&&j.ok){O={code:j.code,k:j.k,price:j.price,link:j.link,to:j.to,iban:j.iban,tin:j.tin,purpose:j.purpose,ts:Date.now()};save(O);pay();return;}
+   if(j&&j.r==='name'){form(C.kind==='class'?'Клас і заклад: від 3 до 70 символів.':'Ім’я та прізвище напишіть літерами.');return;}
+   fallback();}).catch(()=>host&&fallback());}
+ function fallback(){view(`<h2>Оформіть покупку в Telegram</h2><p>Зараз оплатити тут не вийде. У боті все так само швидко: ім’я, оплата в банку, ключ.</p><a class="b" data-f href="${esc(tgBuy())}" target="_blank" rel="noopener">Відкрити бот</a><button class="b o" data-r>Спробувати ще раз</button>`);$('[data-r]').onclick=()=>form();}
+ function pay(){const m=phone();
+  const row=(n,v)=>`<div><dt>${n}</dt><dd>${esc(v)}</dd><button type="button" data-c="${esc(v)}" aria-label="Копіювати: ${n}">Копіювати</button></div>`;
+  view(`<h2>Оплатіть <span class="sum">${esc(O.price)}</span></h2><p>${m?'Кнопка відкриє ваш банк. Сума й реквізити вже заповнені.':'Наведіть на код камеру телефона або сканер у застосунку банку. Сума й реквізити вже заповнені.'}</p>
+  ${m?`<a class="b" data-f href="${esc(O.link)}" target="_blank" rel="noopener">Оплатити в застосунку банку</a>`:`<div class="q">${qrSvg(O.link)}</div>`}
+  <div class="w" role="status"><i aria-hidden="true"></i><span data-st>Чекаємо на оплату. Щойно гроші надійдуть, повна версія відкриється тут сама.</span></div>
+  <button class="b o" data-p>Я оплатив(ла)</button>
+  ${m?`<details><summary>Банк на іншому телефоні: QR-код</summary><div class="q">${qrSvg(O.link)}</div></details>`:''}
+  <details><summary>Оплатити вручну за реквізитами</summary><dl>${row('Отримувач',O.to)}${row('IBAN',O.iban)}${row('РНОКПП',O.tin)}${row('Сума',String(O.price).replace(/[^\d.,]/g,''))}${row('Призначення',O.purpose)}</dl><p>Призначення не змінюйте: за номером ${esc(O.code)} ми впізнаємо вашу оплату.</p></details>
+  <a class="l" href="${esc(tgKeep())}" target="_blank" rel="noopener">Надіслати ключ ще й у Telegram</a><br><button class="l" data-n>Почати нове замовлення</button>`);
+  R.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const ok=()=>{b.textContent='Готово';setTimeout(()=>{b.textContent='Копіювати';},1500);};try{navigator.clipboard.writeText(b.dataset.c).then(ok,()=>{});}catch(e){}});
+  $('[data-p]').onclick=()=>{st('Шукаємо вашу оплату в банку. Зазвичай це хвилина-дві, з деяких банків довше.');poll(1);};
+  $('[data-n]').onclick=()=>{clearTimeout(timer);save(null);O=null;form();};
+  t0=Date.now();next(8000);}
+ const st=t=>{const e=R&&$('[data-st]');if(e)e.textContent=t;};
+ const next=ms=>{clearTimeout(timer);timer=setTimeout(()=>poll(0),ms);};
+ function poll(hard){if(!O||busy)return;if(document.hidden){next(5000);return;}busy=true;
+  call({pay:'st',code:O.code,k:O.k,paid:hard?1:0},45000).then(j=>{busy=false;if(!O)return;
+   if(j&&j.ok&&j.s==='done'&&j.key){clearTimeout(timer);got(j.key);return;}
+   if(j&&j.s==='low')st('Надійшло менше, ніж коштує ліцензія. Ми вже бачимо платіж. Напишіть нам у Telegram, і все вирішимо.');
+   else if(Date.now()-t0>36e5)st('Оплату ще не видно. Можна закрити це вікно: перевіримо, щойно ви знову відкриєте додаток.');
+   if(host)next(Date.now()-t0<6e5?12000:45000);}).catch(()=>{busy=false;if(host)next(20000);});}
+ function got(key){const o=O;Promise.resolve().then(()=>C.activate(key)).catch(()=>false).then(ok=>{o.key=key;o.on=!!ok;save(o);if(!host)mount();done(key,ok);if(C.onDone)try{C.onDone(key,ok);}catch(e){}});}
+ function done(key,ok){const tab=ios()&&!standalone();view(`<div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7"/></svg></div>
+  <h2>${ok?'Повну версію відкрито':'Оплату отримано'}</h2><p>${ok?'Дякуємо! Збережіть ключ: ним можна відкрити додаток на інших ваших пристроях.':'Дякуємо! Ключ нижче. Вставте його в додатку в полі «Уже маю ключ».'}</p>
+  <code class="key">${esc(key)}</code><button class="b o" data-c>Копіювати ключ</button><a class="b o" href="${esc(tgKeep())}" target="_blank" rel="noopener">Зберегти ключ у Telegram</a>
+  ${ok?'<button class="b o" data-od>Відкрити на іншому пристрої</button>':'<button class="b" data-again>Активувати ще раз</button>'}${tab?'<p style="margin-top:14px">Хочете значок на екрані iPhone чи iPad? Додайте додаток на початковий екран і вставте там цей самий ключ.</p>':''}<button class="b${ok?'':' o'}" data-f data-x>${ok?'Почати':'Закрити'}</button>`);
+  $('[data-c]').onclick=e=>{try{navigator.clipboard.writeText(key).then(()=>{e.target.textContent='Скопійовано';},()=>{});}catch(x){}};$('[data-x]').onclick=close;const od=$('[data-od]');if(od)od.onclick=()=>devices(key);const ag=$('[data-again]');if(ag)ag.onclick=()=>{ag.disabled=true;ag.textContent='Активую…';got(key);};if(ok){own({code:O.code,k:O.k});save(null);}}
+ /* C.link(ключ) — адреса, що відкриває додаток уже з ключем; без неї показуємо лише ключ */
+ const own=o=>{try{if(o)localStorage.setItem(K()+'_own',JSON.stringify(o));return JSON.parse(localStorage.getItem(K()+'_own')||'null');}catch(e){return null;}};
+ function devices(key){if(!C||!key)return;mount();const w=own(),u=C.link?C.link(key):'';clearTimeout(timer);O=null;
+  view(`<h2>Відкрити на іншому пристрої</h2><p>${u?'Наведіть камеру іншого пристрою на код: додаток відкриється одразу з ключем.':'Відкрийте додаток на іншому пристрої та вставте там цей ключ.'}</p>${u?`<div class="q">${qrSvg(u,'QR-код з посиланням на додаток')}</div>`:''}
+  ${u?`<button class="b" data-f data-l>${navigator.share?'Надіслати собі посилання':'Копіювати посилання'}</button>`:''}<button class="b o" data-c>Копіювати ключ</button>${w&&w.code?`<a class="b o" href="${esc(BOT+'?start=w_'+w.code+'_'+w.k)}" target="_blank" rel="noopener">Зберегти ключ у Telegram</a>`:''}
+  <p style="margin:16px 0 0">${C.seats?`Один ключ працює на ${C.seats} пристроях. `:''}Не показуйте код і ключ стороннім. На iPhone та iPad спершу додайте додаток на початковий екран і вставте ключ уже там.</p>`);
+  const cp=(b,t)=>{const x=b.textContent;try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Скопійовано';setTimeout(()=>{b.textContent=x;},1600);},()=>{});}catch(e){}};
+  $('[data-c]').onclick=e=>cp(e.currentTarget,key);const l=$('[data-l]');if(l)l.onclick=e=>{const b=e.currentTarget;if(navigator.share)navigator.share({title:C.title||'Ключ',url:u}).catch(()=>{});else cp(b,u);};}
+ function mount(){if(host)return;back=document.activeElement;host=document.createElement('div');host.id='labpay';R=host.attachShadow({mode:'open'});R.innerHTML=`<style>${CSS}</style><div class="bg" style="--a:${esc(C.accent||'#5B2FD6')}"><div class="d" role="dialog" aria-modal="true" aria-label="Купівля повної версії" tabindex="-1"></div></div>`;document.body.appendChild(host);
+  host.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){close();return;}if(e.key==='Tab'){const f=[...R.querySelectorAll('button,a[href],input,summary')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;const a=R.activeElement;if(e.shiftKey&&(a===f[0]||a===$('.d'))){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus();}}});}
+ function close(){clearTimeout(timer);if(host){host.remove();host=null;R=null;}try{back&&back.isConnected&&back.focus({preventScroll:true});}catch(e){}}
+ function open(){if(!C)return;mount();O=load();if(O&&O.key){done(O.key,O.on);if(!O.on)got(O.key);}else if(O){pay();poll(0);}else form();}
+ /* повернулися з банку або знову відкрили додаток — перевіряємо незакрите замовлення */
+ function resume(){if(!C||host||!navigator.onLine||(C.check&&C.check()))return;const o=load();if(!o||o.key)return;O=o;poll(0);}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&O&&!O.key&&host)poll(1);});
+ function setup(c){C=c;setTimeout(resume,4000);}
+ return {setup,open,close,resume,devices,pending:()=>!!(C&&load()),get on(){return !!host;}};})();
+/* =========================================================
+   LABBoard 2.7 — купівля просто в дошці, точкова гумка, «Двоє біля дошки», таблиці, резервна копія
+   ========================================================= */
+const PRICE='199 грн', SITE_URL='https://labboard.b-zavydovskyi.workers.dev/';
+const BUY_TG=BUY_URL||'https://t.me/zavydovsky_lab_bot?start=lb_buy';
+
+/* ---------- Функціонал+: екран, купівля, ключ на інші пристрої ---------- */
+const PLUS_L=[
+  ['tools show','clock','Ведення уроку','Таймер, «Хто відповідає?», калькулятор, шторка, прожектор'],
+  ['duo','users','Двоє біля дошки','Двоє учнів пишуть на панелі водночас, кожен своїм кольором'],
+  ['quiz summary','chart','Вправи й тести','Тести, пари, пропуски, картки-слова й підсумок відповідей'],
+  ['pdf screen','pdffile','PDF підручника як фон','Пишіть поверх сторінки, робіть знімок екрана одним кліком'],
+  ['record play','camera','Мікровідео з голосом','Запис пояснення й відтворення ходу розв\'язку'],
+  ['slides','slides','Кадри-слайди','Презентація просто на дошці'],
+  ['instr graph papers','ruler','Креслення й графіки','Лінійка, транспортир, циркуль, графіки, коса лінія, координати'],
+  ['ptable solub mol kits','spark','Хімія й символи','Таблиця Менделєєва, розчинність, молекули, усі набори символів'],
+  ['library export','lib','Бібліотека без меж','І експорт без підпису «Створено в LABBoard»'],
+  ['lesson','cloud','Спільний урок','Учні пишуть зі своїх пристроїв через ваш безкоштовний сервер']];
+let plusAfter=null, buyShown=false;
+const PLUS_GO={tools:()=>openLessonTools(),duo:()=>toggleDuo(true),quiz:()=>toggleBox(true),summary:()=>openQuizSummary(),pdf:()=>$('#pdfInput').click(),slides:()=>addSlide(),instr:()=>openInstrMenu(),mol:()=>openMolecules(),ptable:()=>openPTable(),solub:()=>openSolub(),graph:()=>openGraph(),library:()=>openLibrary(true),lesson:()=>$('#lessonBtn').click()};
+const baseUrl=()=>/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[)/.test(location.hostname)?location.origin+location.pathname:SITE_URL;
+openPlus=function(focus){
+  $('#wModal').classList.remove('ontop'); const card=$('#plusCard'); card.className='card p7'; plusAfter=focus&&!PLUS.active?focus:null; openModal('#plusModal');
+  const list=PLUS_L.map(([k,ic,t,d])=>`<div class="p7-i ${focus&&k.split(' ').includes(focus)&&!PLUS.active?'hl':''}">${svg(ic)}<span><b>${t}</b><span>${d}</span></span></div>`).join('');
+  const X='<button class="p7-x" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>';
+  if(PLUS.active){ const key=PLUS.dev?'':LS_get('kreida-key','');
+    card.innerHTML=`<div class="p7-top">${X}<h2>Функціонал+ відкрито</h2><p>${esc(PLUS.name)}</p></div><div class="p7-mid">
+      ${key?`<div class="p7-own"><div class="p7-kv"><code>${esc(key)}</code><button class="btn" id="p7Copy">Копіювати ключ</button></div>
+        <button class="btn" id="p7Dev">Відкрити на іншому пристрої</button></div>`:''}
+      <div class="p7-l">${list}</div></div><div class="p7-ft"><button class="btn pri big" style="width:100%" data-close>До дошки</button></div>`;
+    if(key){ $('#p7Copy').onclick=e=>{ const b=e.currentTarget; navigator.clipboard?.writeText(key).then(()=>{ b.textContent='Скопійовано'; setTimeout(()=>b.textContent='Копіювати ключ',1600); },()=>toast('Не вдалося скопіювати')); };
+      $('#p7Dev').onclick=()=>{ $('#plusModal').classList.remove('open'); LABPay.devices(key); }; }
+    return; }
+  const hit=focus&&PLUS_L.find(x=>x[0].split(' ').includes(focus)), pend=LABPay.pending();
+  card.innerHTML=`<div class="p7-top">${X}<h2>${hit?`«${hit[2]}» є у Функціоналі+`:'Функціонал+ для ваших уроків'}</h2><p>Один платіж назавжди, до ${LIC_SEATS} ваших пристроїв. Базова дошка лишається безкоштовною.</p></div>
+    <div class="p7-mid"><div class="p7-l">${list}</div></div>
+    <div class="p7-ft"><div class="p7-buy"><div class="p7-pr"><b>${PRICE}</b><span>назавжди</span></div><button class="btn pri big" id="p7Buy">${pend?'Продовжити оплату':'Купити'}</button></div>
+      <p class="p7-how">Оплата у вашому банку. Повна версія відкриється сама, зазвичай за хвилину-дві після оплати.</p>
+      <button class="p7-have" id="p7Have">Уже маю ключ</button>
+      <div class="p7-key" id="p7Key"><input class="inp" id="keyInp" aria-label="Ключ Функціоналу+" placeholder="KL1.…" autocomplete="off" spellcheck="false"><button class="btn pri" id="keyGo">Активувати</button></div></div>`;
+  $('#p7Buy').onclick=()=>openBuy();
+  $('#p7Have').onclick=e=>{ e.currentTarget.style.display='none'; $('#p7Key').classList.add('on'); $('#keyInp').focus(); };
+  const go=async()=>{ const b=$('#keyGo'); b.disabled=true; try{ await activateKey($('#keyInp').value); }finally{ b.disabled=false; } };
+  $('#keyGo').onclick=go; $('#keyInp').onkeydown=e=>{ if(e.key==='Enter') go(); };
+};
+const canBuy=EDITION!=='school';
+/* Значок на iPhone/iPad і вкладка Safari зберігають ключ окремо, а вбудований браузер месенджера його просто забуде */
+const inApp=()=>/FBAN|FBAV|FB_IAB|Instagram|Telegram|Viber/i.test(navigator.userAgent)||!!window.TelegramWebviewProxy||!!window.TelegramWebview;
+const iosTab=()=>isIOS()&&!isStandalone();
+function payBefore(){
+  if(inApp()) return {text:'Ви відкрили дошку всередині іншого застосунку. Відкрийте її у звичайному браузері, щоб повна версія лишилася у вас.',act:'Копіювати адресу',run:()=>{ navigator.clipboard?.writeText(baseUrl()+'#buy').then(()=>toast('Адресу скопійовано. Вставте її в '+(isIOS()?'Safari':'Chrome')),()=>toast(baseUrl())); }};
+  if(iosTab()) return {text:'Спершу додайте LABBoard на початковий екран і купуйте вже там: значок і Safari зберігають ключ окремо.',act:'Як додати',run:()=>iosHelp()};
+  return null; }
+/* Перший запуск установленого додатка без ліцензії: один раз, до вибору профілю й туру */
+function askBought(){ return new Promise(res=>{
+  if(!canBuy||PLUS.active||!isStandalone()||LS_get('kreida-asked','')||location.hash.startsWith('#key=')) return res();
+  LS.set('kreida-asked','1'); const card=$('#wCard'), M=$('#wModal'); openModal('#wModal'); card.style.maxWidth='480px';
+  card.innerHTML=`<h2>Уже купили Функціонал+?</h2><p class="sub">Вставте ключ, і все відкриється. Він був на екрані після оплати та в боті, у «Моїх покупках».</p><input class="inp" id="abK" aria-label="Ключ Функціоналу+" placeholder="KL1.…" autocomplete="off" spellcheck="false">
+    <div style="display:grid;gap:10px;margin-top:12px"><button class="btn pri big" id="abGo">Відкрити повну версію</button><button class="btn big" id="abP">Вставити скопійований ключ</button><button class="btn big" id="abN">Ще не купували, подивитися додаток</button></div>`;
+  let fin=false; const done=()=>{ if(fin) return; fin=true; mo.disconnect(); M.classList.remove('open'); res(); }, mo=new MutationObserver(()=>{ if(!M.classList.contains('open')) done(); }); mo.observe(M,{attributes:true,attributeFilter:['class']});
+  const go=async()=>{ const b=$('#abGo'); b.disabled=true; if(await activateKey($('#abK').value,true)){ done(); toast('✦ Функціонал+ відкрито. Дякуємо!'); } else b.disabled=false; };
+  $('#abGo').onclick=go; $('#abN').onclick=done; $('#abP').onclick=async()=>{ try{ const t=(await navigator.clipboard.readText()).trim(); if(!/KL1\./.test(t)){ toast('У буфері немає ключа. Він починається з KL1'); return; } $('#abK').value=t.match(/KL1\.[\w-]+\.[\w-]+/)?.[0]||t; go(); }catch(_){ $('#abK').focus(); toast('Торкніться поля й оберіть «Вставити»'); } }; }); }
+/* Ключ із посилання на iPhone/iPad у вкладці: не витрачаємо місце ключа на Safari, доки людина сама не вирішить */
+const topCard=()=>{ const card=$('#wCard'); openModal('#wModal'); $('#wModal').classList.add('ontop'); card.style.maxWidth='480px'; return card; };
+function iosHelp(){ topCard().innerHTML=`<h2>Додайте LABBoard на початковий екран</h2><p>1. Внизу Safari натисніть «Поділитися» <span class="ios-sh">⬆︎</span>.<br>2. Оберіть «На початковий екран», потім «Додати».<br>3. Відкрийте LABBoard зі значка й купуйте вже там.</p><div class="row"><button class="btn pri" data-close>Зрозуміло</button></div>`; }
+function iosKey(k){ const app=inApp(), card=topCard();
+  card.innerHTML=`<h2>Ключ отримано</h2><p>${app?`Ви відкрили дошку всередині іншого застосунку.<br>1. Скопіюйте ключ.<br>2. Відкрийте LABBoard у звичайному браузері або зі значка.<br>3. Меню → «Функціонал+» → «Уже маю ключ».`:`1. Скопіюйте ключ.<br>2. У Safari натисніть «Поділитися», потім «На початковий екран».<br>3. Відкрийте LABBoard зі значка й вставте ключ.`}</p><div style="display:grid;gap:10px;margin-top:14px"><button class="btn pri big" id="ikC">Копіювати ключ</button><button class="btn big" id="ikH">Активувати лише тут, у браузері</button></div>`;
+  $('#ikC').onclick=e=>{ const b=e.currentTarget; navigator.clipboard?.writeText(k).then(()=>{ b.textContent='Ключ скопійовано'; },()=>toast('Не вдалося скопіювати')); };
+  $('#ikH').onclick=async()=>{ $('#wModal').classList.remove('open'); await activateKey(k); }; }
+function openBuy(){
+  if(PLUS.active&&!PLUS.dev){ openPlus(); return; } if(!canBuy){ open(SITE_URL+'#buy','_blank','noopener'); return; }
+  $('#plusModal').classList.remove('open'); buyShown=true; LABPay.open();
+  const h=$('#labpay'), n=h&&h.shadowRoot.querySelector('#n'), nm=(LS.get('kreida-name','')||'').trim(); if(n&&!n.value&&/^[\p{L}'’ʼ\-. ]+$/u.test(nm)&&nm.split(/\s+/).length>1) n.value=nm;
+  if(h) h.shadowRoot.addEventListener('input',e=>{ const t=e.target; if(t.id==='n'&&/[`´‘*"]/.test(t.value)){ const c=t.selectionStart; t.value=t.value.replace(/[`´‘*"]/g,'’'); t.setSelectionRange(c,c); } },true);   // апостроф з будь-якої клавіатури
+  // після «Почати» — одразу те, заради чого людина купувала
+  if(h) new MutationObserver((_,mo)=>{ if($('#labpay')) return; mo.disconnect(); buyShown=false; const f=plusAfter; plusAfter=null; if(PLUS.active&&!PLUS.dev&&f&&PLUS_GO[f]) PLUS_GO[f](); }).observe(document.body,{childList:true});
+}
+if(canBuy) LABPay.setup({p:'lb',title:'LABBoard: Функціонал+',price:PRICE,accent:'#17633F',tg:BUY_TG,seats:LIC_SEATS,link:k=>baseUrl()+'#key='+k,before:payBefore,check:()=>PLUS.active,
+  activate:async k=>{ if(await activateKey(k,true)) return true; await new Promise(r=>setTimeout(r,2500)); return PLUS.active||activateKey(k,true); },
+  onDone:(k,ok)=>{ if(!ok||buyShown) return; LABPay.close(); toast('✦ Оплату отримано, Функціонал+ відкрито','Мій ключ',()=>openPlus()); }});   // оплата зайшла, коли дошка вже показує урок — ключ на екран не виводимо
+addEventListener('keydown',e=>{ if(!LABPay.on||e.target===$('#labpay')) return; e.stopImmediatePropagation(); if(e.key==='Escape') LABPay.close(); },true);
+
+/* Посилання: …/#buy — одразу купівля, …/#key=KL1… — одразу активація (QR на інший пристрій, кнопка в боті) */
+async function hashAct(){
+  const h=location.hash, m=h.match(/^#key=(KL1\.[\w-]+\.[\w-]+)$/), buy=/^#buy$/i.test(h); if(!m&&!buy) return;
+  history.replaceState(null,'',location.pathname+location.search);
+  while(!booted) await new Promise(r=>setTimeout(r,100)); await splashP; await new Promise(r=>setTimeout(r,700));
+  if(PLUS.active){ if(!PLUS.dev) openPlus(); return; }
+  if(buy) openBuy(); else if(iosTab()||inApp()) iosKey(m[1]); else await activateKey(m[1]);
+}
+hashAct(); addEventListener('hashchange',hashAct);
+
+/* ---------- Точкова гумка: стирає лише те, чого торкнулася (рукопис і лінії), решта лишається ---------- */
+function segIn(ax,ay,bx,by,x,y,R){ const dx=bx-ax,dy=by-ay,fx=ax-x,fy=ay-y,a=dx*dx+dy*dy,c=fx*fx+fy*fy-R*R; if(a<1e-9) return c<=0?[0,1]:null; const b=2*(fx*dx+fy*dy),D=b*b-4*a*c; if(D<=0) return null; const s=Math.sqrt(D),t0=(-b-s)/(2*a),t1=(-b+s)/(2*a); if(t1<=0||t0>=1) return null; return [Math.max(0,t0),Math.min(1,t1)]; }
+function cutObj(o,x,y,r){   // null — не зачепили; інакше — шматки, що лишилися
+  if(o.lk||hiddenBySandbox(o)) return null;
+  if((o.t==='l'||o.t==='a')&&!o.b1&&!o.b2){ const c=segIn(o.x1,o.y1,o.x2,o.y2,x,y,r+o.w/2); if(!c) return null; const L=Math.hypot(o.x2-o.x1,o.y2-o.y1), P=t=>[o.x1+(o.x2-o.x1)*t,o.y1+(o.y2-o.y1)*t], out=[];
+    if(c[0]*L>o.w){ const e=P(c[0]); out.push({...o,id:newId(),t:'l',x2:e[0],y2:e[1]}); } if((1-c[1])*L>o.w){ const e=P(c[1]); out.push({...o,id:newId(),x1:e[0],y1:e[1]}); } return out; }
+  if(o.t!=='s') return null; const R=r+o.w*0.35, b=bbox(o); if(x<b[0]-R||x>b[2]+R||y<b[1]-R||y>b[3]+R) return null;
+  const P=o.p; if(P.length===1) return Math.hypot(P[0][0]-x,P[0][1]-y)<=R?[]:null;
+  const out=[]; let cur=[], hit=false; const lerp=(A,B,t)=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,(A[2]??.5)+((B[2]??.5)-(A[2]??.5))*t], flush=()=>{ if(cur.length>1) out.push(cur); cur=[]; };
+  for(let i=1;i<P.length;i++){ const A=P[i-1],B=P[i],c=segIn(A[0],A[1],B[0],B[1],x,y,R); if(!c){ if(!cur.length) cur.push(A); cur.push(B); continue; }
+    hit=true; if(c[0]>0){ if(!cur.length) cur.push(A); cur.push(lerp(A,B,c[0])); } flush(); if(c[1]<1) cur=[lerp(A,B,c[1]),B]; }
+  if(!hit) return null; flush();
+  return out.filter(p=>{ let L=0; for(let i=1;i<p.length;i++) L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]); return L>o.w*0.5; }).map(p=>({...o,id:newId(),p}));
+}
+function cutAlong(x0,y0,x1,y1,r,before){ const d=Math.hypot(x1-x0,y1-y0), n=Math.max(1,Math.ceil(d/(r*0.7))); let ch=false; const p=page();
+  for(let k=d?1:0;k<=n;k++){ const x=x0+(x1-x0)*k/n, y=y0+(y1-y0)*k/n; let any=false; const nx=[]; for(const o of p.objects){ const c=cutObj(o,x,y,r); if(c){ any=true; nx.push(...c); } else nx.push(o); } if(any){ if(!ch&&before) before(); ch=true; p.objects=nx; } }
+  if(ch) invalidate(); return ch; }
+{ const _im=instrMove, _ie=instrEnd, _ca=cancelAction;
+  const go=(a,x,y)=>{ if(cutAlong(a.x,a.y,x,y,curSize()/2,()=>{ if(!a.ch){ a.ch=true; a.src=page().objects; pushHistory(); } })) {} a.x=x; a.y=y; };
+  window.startCut=(x,y)=>{ const a=action={kind:'cut',x,y}; go(a,x,y); };
+  instrMove=function(a,wx,wy,e){ if(a&&a.kind==='cut'){ const E=e.getCoalescedEvents?e.getCoalescedEvents():[]; for(const q of E.length?E:[e]){ const w=toWorld(q.clientX,q.clientY); go(a,w[0],w[1]); } req(); return true; } return _im(a,wx,wy,e); };
+  instrEnd=function(a){ if(a&&a.kind==='cut'){ if(a.ch) changed(); return true; } return _ie(a); };
+  cancelAction=function(){ const a=action; if(a&&a.kind==='cut'&&a.ch){ page().objects=a.src; page().undo.pop(); pendingStep=null; updateUndoUI(); } _ca(); }; }
+
+/* ---------- Двоє біля дошки ---------- */
+const DUO={on:false,P:new Map(),side:[{c:'#1f6feb',e:0,ids:[]},{c:'#d62839',e:0,ids:[]}]};
+const DUO_C=()=>isDark(page().board)?['#ffffff','#7cc4ff','#ff8f9a','#7fe0a8','#ffd166']:['#1a1a2e','#1f6feb','#d62839','#1f8a5b','#c2570c'];
+function duoUI(){ let el=$('#duo'); if(!el){ el=document.createElement('div'); el.id='duo'; document.body.appendChild(el);
+    el.addEventListener('pointerdown',e=>e.stopPropagation());
+    el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.dx==='exit'){ toggleDuo(false); return; }
+      if(b.dataset.dx==='new'){ const ids=new Set(DUO.side.flatMap(s=>s.ids)), p=page(); if(!p.objects.some(o=>ids.has(o.id))) return; pushHistory(); p.objects=p.objects.filter(o=>!ids.has(o.id)); DUO.side.forEach(s=>s.ids=[]); changed(); toast('Написане стерто, завдання на місці','Повернути',undo); return; }
+      const s=DUO.side[+b.closest('.db').dataset.s]; if(b.dataset.c){ s.c=b.dataset.c; s.e=0; } else if(b.dataset.dx==='er') s.e=1;
+      else if(b.dataset.dx==='un'){ const p=page(); while(s.ids.length){ const id=s.ids.pop(); if(p.objects.some(o=>o.id===id)){ pushHistory(); p.objects=p.objects.filter(o=>o.id!==id); changed(); break; } } } duoUI(); }); }
+  const C=DUO_C(), bar=i=>{ const s=DUO.side[i]; return `<div class="db" data-s="${i}">${C.map(c=>`<button data-c="${c}" class="${!s.e&&s.c===c?'on':''}" aria-label="Колір"><i style="background:${c}"></i></button>`).join('')}<button data-dx="er" class="${s.e?'on':''}" title="Гумка" aria-label="Гумка">${svg('eraser')}</button><button data-dx="un" title="Скасувати останнє" aria-label="Скасувати останнє">${svg('undo')}</button></div>`; };
+  el.innerHTML=`<div class="dv"></div><div class="dt"><button data-dx="new">Новий раунд</button><button class="go" data-dx="exit">Завершити</button></div>${bar(0)}${bar(1)}`; }
+function toggleDuo(on){
+  if(on&&!requirePlus('duo')) return; if(on&&Sync.role==='student') return; commitText(); hideMenus(); closeRadial(); toggleBox(false); if($('#coach')) $('#coach').classList.remove('open');
+  DUO.on=on; DUO.P.clear(); st.sel.clear(); st.hover=null; document.body.classList.toggle('duo',on);
+  if(on){ const C=DUO_C(); DUO.side=[{c:C[1],e:0,ids:[]},{c:C[2],e:0,ids:[]}]; if(document.body.classList.contains('zen')) toggleZen(); setTool('pen'); duoUI(); toast('Кожен пише на своїй половині. Панелі сховано, дошка не зсувається'); }
+  $('#duo')&&$('#duo').classList.toggle('open',on); if(!on) updateProps(); layoutUI(); invalidate(); }
+{ const down=e=>{ if(!DUO.on) return; e.stopImmediatePropagation(); if(e.button>0) return; try{ cvs.setPointerCapture(e.pointerId); }catch(_){} const i=e.clientX<innerWidth/2?0:1, s=DUO.side[i], [x,y]=toWorld(e.clientX,e.clientY), k=page().view.s;
+    if(s.e){ DUO.P.set(e.pointerId,{i,e:1,x,y,ch:false}); cutAlong(x,y,x,y,26/k); }
+    else DUO.P.set(e.pointerId,{i,o:{id:newId(),t:'s',c:s.c,w:Math.max(SIZES.pen[st.sizeIdx.pen]||4,5)/k,h:0,pr:0,p:[[x,y,.5]]}}); req(); };
+  const keep=(q,f)=>{ const s=DUO.side, was=new Map(page().objects.map(o=>[o.id,1])); if(f()){ q.ch=true; const mine=s[0].ids.concat(s[1].ids); const lost=mine.some(id=>!page().objects.some(o=>o.id===id)); if(lost) for(const o of page().objects) if(!was.has(o.id)) s[q.i].ids.push(o.id); } };
+  const move=e=>{ if(!DUO.on) return; e.stopImmediatePropagation(); const q=DUO.P.get(e.pointerId); if(!q) return; const k=page().view.s, E=e.getCoalescedEvents?e.getCoalescedEvents():[];
+    for(const v of E.length?E:[e]){ const [x,y]=toWorld(v.clientX,v.clientY); if(q.e){ keep(q,()=>cutAlong(q.x,q.y,x,y,26/k)); q.x=x; q.y=y; } else { const L=q.o.p[q.o.p.length-1]; if(Math.hypot(x-L[0],y-L[1])>0.7/k) q.o.p.push([x,y,.5]); } } req(); };
+  const up=e=>{ if(!DUO.on) return; e.stopImmediatePropagation(); const q=DUO.P.get(e.pointerId); if(!q) return; DUO.P.delete(e.pointerId); if(q.e){ changed(); return; } pushHistory(); page().objects=[...page().objects,q.o]; DUO.side[q.i].ids.push(q.o.id); changed(); };
+  cvs.addEventListener('pointerdown',down,true); cvs.addEventListener('pointermove',move,true); cvs.addEventListener('pointerup',up,true); cvs.addEventListener('pointercancel',up,true); cvs.addEventListener('wheel',e=>{ if(DUO.on){ e.preventDefault(); e.stopImmediatePropagation(); } },{capture:true,passive:false}); cvs.addEventListener('dblclick',e=>{ if(DUO.on) e.stopImmediatePropagation(); },true);
+  addEventListener('keydown',e=>{ if(!DUO.on||isTyping(e.target)) return; if(e.key==='Escape') toggleDuo(false); if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ') return; e.stopImmediatePropagation(); if(e.key==='Tab') e.preventDefault(); },true);
+  const _fx=drawOverlayFx; drawOverlayFx=function(c,v,now){ for(const q of DUO.P.values()) if(q.o) drawObj(c,q.o); _fx(c,v,now); }; }
+
+/* ---------- Таблиця: сітка й готові схеми ---------- */
+function mkTable(cols,rows,opt={}){ const ch=opt.h||80, cw=opt.w||160, W0=cols*cw, H0=rows*ch, c=inkCol(), out=[]; const hd=opt.head;
+  if(hd) out.push({t:'r',x1:0,y1:0,x2:W0,y2:Math.min(ch,60),c,w:2,fl:'soft'}); const y0=hd?Math.min(ch,60):0, HH=hd?y0+(rows-1)*ch:H0;
+  out.push({t:'r',x1:0,y1:0,x2:W0,y2:HH,c,w:2.5}); for(let i=1;i<cols;i++) out.push({t:'l',x1:i*cw,y1:0,x2:i*cw,y2:HH,c,w:2,ls:'solid'}); for(let j=1;j<rows;j++){ const y=hd?y0+(j-1)*ch:j*ch; out.push({t:'l',x1:0,y1:y,x2:W0,y2:y,c,w:2,ls:'solid'}); }
+  const put=(txt,x,y,w,h,s)=>{ let z=s; let m=drawRich(null,txt,0,0,z,null); if(m.w>w-16){ z*=(w-16)/m.w; m=drawRich(null,txt,0,0,z,null); } out.push({t:'x',x:x+(w-m.w)/2,y:y+(h-m.h)/2,s:z,c,v:txt,bw:m.w,bh:m.h}); };
+  if(Array.isArray(hd)) hd.forEach((t,i)=>put(t,i*cw,0,cw,y0,24)); (opt.side||[]).forEach((t,j)=>put(t,0,y0+j*ch,cw,ch,22)); (opt.cells||[]).forEach(([t,i,j])=>{ const m=drawRich(null,t,0,0,22,null); out.push({t:'x',x:i*cw+14,y:j*ch+10,s:22,c,v:t,bw:m.w,bh:m.h}); }); return out; }
+const TB_T=[['Знаю · Хочу дізнатися · Дізнався',()=>mkTable(3,2,{w:300,h:380,head:['Знаю','Хочу дізнатися','Дізнався / дізналась']})],
+  ['Т-схема: за і проти',()=>mkTable(2,2,{w:400,h:400,head:['За','Проти']})],
+  ['Порівняння двох об\'єктів',()=>mkTable(3,6,{w:260,h:72,head:['Ознака','Об\'єкт 1','Об\'єкт 2']})],
+  ['SWOT-аналіз',()=>mkTable(2,2,{w:400,h:260,cells:[['Сильні сторони',0,0],['Слабкі сторони',1,0],['Можливості',0,1],['Загрози',1,1]]})],
+  ['Тиждень',()=>mkTable(6,7,{w:170,h:64,head:['Урок','Понеділок','Вівторок','Середа','Четвер','П\'ятниця'],side:['1','2','3','4','5','6']})]];
+function insertTable(objs){ const b=union(objs.map(o=>({...o}))), v=page().view; const k=Math.min((W*0.72)/v.s/(b[2]-b[0]),(H*0.62)/v.s/(b[3]-b[1]),1/v.s*1.15); $('#wModal').classList.remove('open'); insertGroup(objs,{k}); toast('Таблицю додано. Пишіть у клітинках маркером або «Текстом»'); }
+function openTable(){ const card=$('#wCard'); openModal('#wModal'); card.style.maxWidth='700px'; let c=3,r=4,head=true;
+  card.innerHTML=`<h2>Таблиця</h2><p class="sub">Проведіть по клітинках, щоб вибрати розмір, або візьміть готову схему.</p><div class="tb-w"><div><div class="tb-pick" role="group" aria-label="Розмір таблиці">${Array.from({length:64},()=>'<i></i>').join('')}</div><p class="tb-n"></p>
+    <label class="set-row" style="margin:8px 0 12px"><span><b>Виділити перший рядок</b></span><button class="sw2 on" id="tbH" role="switch" aria-checked="true"><i></i></button></label><button class="btn pri big" id="tbGo" style="width:100%">Вставити таблицю</button></div>
+    <div class="tb-t"><h4>Готові схеми</h4>${TB_T.map((t,i)=>`<button class="btn" data-tt="${i}">${t[0]}</button>`).join('')}</div></div><div class="row"><button class="btn" data-close>Закрити</button></div>`;
+  const I=[...card.querySelectorAll('.tb-pick i')], draw=()=>{ I.forEach((e,n)=>e.classList.toggle('on',n%8<c&&(n/8|0)<r)); card.querySelector('.tb-n').textContent=`${c} × ${r}`; }; draw();
+  const pk=card.querySelector('.tb-pick'), at=e=>{ const b=pk.getBoundingClientRect(); c=clamp(Math.ceil((e.clientX-b.left)/b.width*8),1,8); r=clamp(Math.ceil((e.clientY-b.top)/b.height*8),1,8); draw(); };
+  let dn=false; pk.onpointerdown=e=>{ dn=true; pk.setPointerCapture(e.pointerId); at(e); }; pk.onpointermove=e=>{ if(dn) at(e); }; pk.onpointerup=pk.onpointercancel=()=>{ dn=false; };
+  $('#tbH').onclick=e=>{ e.preventDefault(); head=!head; e.currentTarget.classList.toggle('on',head); e.currentTarget.setAttribute('aria-checked',head); };
+  $('#tbGo').onclick=()=>insertTable(mkTable(c,r,{head,w:c>5?140:180,h:r>5?64:80})); card.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>insertTable(TB_T[+b.dataset.tt][1]())); }
+
+/* ---------- Резервна копія всіх уроків одним файлом ---------- */
+async function backupAll(){ commitText(); const lib=await libMeta(), rec=await recMeta(), L=[]; for(const [w,M] of [['lib',lib],['rec',rec]]) for(const m of M){ try{ const d=await dbGet(w+':'+m.id); if(d) L.push({w,m,d}); }catch(_){} }
+  const out={app:'LABBoardBackup',v:1,ts:Date.now(),now:hasContent()?serial():null,name:lessonTitle(),lessons:L}; download(new Blob([JSON.stringify(out)],{type:'application/json'}),`LABBoard_копія_${stamp()}.labboard`); LS.set('kreida-bk',String(Date.now())); toast('Копію збережено у файл. Відкрити її можна на будь-якому пристрої: Меню → «Відкрити з файлу»'); }
+async function restoreBackup(d){ const lib=await libMeta(), have=new Set(lib.map(m=>m.id)); let n=0; const add=async(m,data)=>{ if(typeof data!=='string'||JSON.parse(data).app!=='KreidaLAB') return; const id=String(m.id||'').replace(/[^a-z0-9]/gi,'')||newId(); if(have.has(id)) return; have.add(id);
+    const th=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(m.thumb||'')?m.thumb:''; await dbSet('lib:'+id,data); lib.push({id,name:String(m.name||'Урок').slice(0,80),ts:+m.ts||Date.now(),n:+m.n||1,thumb:th}); n++; };
+  for(const x of d.lessons||[]) try{ await add(x.m||{},x.d); }catch(_){} if(d.now) try{ const P=JSON.parse(d.now).pages.map(q=>mkPage({...q})); if(P.some(p=>p.objects.length)) await add({id:'bk'+(d.ts||0),name:(d.name||'Урок')+' (з копії)',ts:d.ts,n:P.length,thumb:pageThumb(P[0],320,180)},d.now); }catch(_){}
+  lib.sort((a,b)=>b.ts-a.ts); await dbSet('lib',lib); await openLibrary(); toast(n?`Відновлено уроків: ${n}`:'Усі уроки з цієї копії вже є в бібліотеці'); }
+{ const _ol=openLibrary; openLibrary=async function(f){ await _ol(f); const card=$('#wCard'), row=card&&card.querySelector(':scope>.row'); if(!row||!card.querySelector('.lib-save')||card.querySelector('.bk-row')) return; const t=+LS_get('kreida-bk','0'), d=document.createElement('div'); d.className='bk-row';
+    d.innerHTML=`<span><b>Копія всіх уроків</b>${t?'Остання: '+new Date(t).toLocaleDateString('uk-UA')+'. ':''}Уроки живуть лише на цьому пристрої. Збережіть файл, щоб перенести їх або не втратити.</span><button class="btn" id="bkGo">Зберегти копію</button><button class="btn" id="bkOp">Відновити</button>`; card.insertBefore(d,row); $('#bkGo').onclick=()=>backupAll(); $('#bkOp').onclick=()=>$('#openInput').click(); }; }
+/* просимо браузер не чистити сховище з уроками */
+setTimeout(async()=>{ try{ if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(_){} },9000);
+
+/* ---------- Меню, пошук, уроки ---------- */
+{ const S=n=>HUB.find(s=>s.t===n); S('Вставити').items.splice(3,0,['table','grid','Таблиця чи схема']); S('Показ і запис').items.unshift(['duo','users','Двоє біля дошки',0,1]); S('Урок').items.push(['backup','download','Копія всіх уроків']);
+  Object.assign(HUB_ACT,{table:()=>openTable(),duo:()=>toggleDuo(true),backup:()=>backupAll()}); for(const k of ['table','duo','backup']) TEACHER_ONLY_ACT.add(k);
+  const _cl=cmdList; cmdList=function(){ const L=_cl(), mk=(name,run,ic,gr,kw,plus)=>({name,run,em:'',ic,gr,kw,key:'',plus}); L.push(mk('Двоє біля дошки',()=>toggleDuo(true),'users','Урок','разом одночасно панель змагання два учні',1),mk('Таблиця',openTable,'grid','Вставити','сітка рядки стовпці схема'),mk('Копія всіх уроків',()=>backupAll(),'download','Файл','резервна бекап перенести'),mk('Точкова гумка',()=>{ st.eraserMode='point'; LS.set('kreida-erm','point'); setTool('eraser'); },'eraser','Інструмент','стерти частину'));
+    for(const [t,f] of TB_T) L.push(mk('Схема: '+t,()=>insertTable(f()),'grid','Вставити','таблиця шаблон')); return L; };
+  const lt=$('#ltMenu .mh'); if(lt) lt.insertAdjacentHTML('afterend','<button id="ltDuo">✍️&nbsp; Двоє біля дошки</button>'); if($('#ltDuo')) $('#ltDuo').onclick=()=>{ hideMenus(); toggleDuo(true); }; }
 
 boot();
 </script>

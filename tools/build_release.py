@@ -5,7 +5,7 @@
                           Можна кілька разів: --owner-host labboard.xxx.workers.dev --owner-host board.my.site
    --owner              — повністю відкрита збірка (не викладайте її в публічний репозиторій!)."""
 import sys, json, argparse, os
-ap=argparse.ArgumentParser(); ap.add_argument('dev'); ap.add_argument('--repo',default=''); ap.add_argument('--buy',default='https://t.me/zavydovsky_lab_bot?start=lb'); ap.add_argument('--out',default='public/index.html'); ap.add_argument('--owner-host',action='append',default=[]); ap.add_argument('--owner',action='store_true')
+ap=argparse.ArgumentParser(); ap.add_argument('dev'); ap.add_argument('--repo',default=''); ap.add_argument('--buy',default='https://t.me/zavydovsky_lab_bot?start=lb_buy'); ap.add_argument('--out',default='public/index.html'); ap.add_argument('--owner-host',action='append',default=[]); ap.add_argument('--owner',action='store_true')
 a=ap.parse_args(); h=open(a.dev,encoding='utf-8').read()
 def rep(old,new):
     global h
