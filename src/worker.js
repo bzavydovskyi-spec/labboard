@@ -4,6 +4,8 @@
 
   • Роздає саму дошку (папка public/).
   • /health — перевірка, що сервер працює (дошка шукає тут {"kreida":true}).
+  • Саму сторінку дошки бере свіжу з репозиторію автора (змінна LIVE), щоб дошка оновлювалася сама.
+    Якщо репозиторій недоступний або LIVE порожня, віддає копію, що лежить тут, у public/.
   • /ws?room=12345 — кімната уроку. Одна кімната = один Durable Object.
 
   Сервер нічого не зберігає з дошки: учитель — джерело правди, сервер лише
@@ -12,7 +14,7 @@
 */
 import { DurableObject } from 'cloudflare:workers';
 
-const VERSION='2.8.2';
+const VERSION='2.9';
 const MAX_PEERS = 60;             // учитель + до 59 учнів
 const MAX_BUFFER = 4_000_000;     // скільки байтів змін учнів тримати, поки вчитель перепідключається
 const STALE_MS = 3 * 3600_000;    // через 3 год без учителя код уроку можна зайняти знову
@@ -50,9 +52,19 @@ export default {
       if (room.length < 4) return new Response('Невірний код уроку', { status: 400 });
       return env.ROOMS.get(env.ROOMS.idFromName(room)).fetch(request);
     }
+    if (env.LIVE && request.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) { const r = await live(env.LIVE); if (r) return r; }
     return env.ASSETS.fetch(request);
   }
 };
+
+/* Свіжа сторінка дошки; за 2,5 с не відповіли — працює копія з public/ */
+async function live(src) {
+  try {
+    const r = await fetch(src, { signal: AbortSignal.timeout(2500), cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 1800, '400-599': 0 } } });
+    if (!r.ok || !r.body) { r.body && r.body.cancel(); return null; }
+    return new Response(r.body, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'x-labboard': 'live' } });
+  } catch (_) { return null; }
+}
 
 const SHARE_MAX = 20_000_000;    // найбільший урок, яким можна поділитися (байтів)
 const CHUNK = 100_000;

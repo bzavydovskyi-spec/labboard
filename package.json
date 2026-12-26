@@ -1,15 +1,24 @@
 {
   "name": "labboard",
-  "version": "2.8.2",
+  "version": "2.9.0",
   "description": "LABBoard — інтерактивна дошка й сервер спільного уроку на Cloudflare. Проєкт LAB Богдана Завидовського.",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "build": "python3 tools/build_release.py"
+    "deploy": "wrangler deploy"
   },
   "license": "SEE LICENSE IN LICENSE.md",
   "devDependencies": {
     "wrangler": "^4.166.0"
   },
-  "private": true
+  "private": true,
+  "cloudflare": {
+    "bindings": {
+      "ROOMS": {
+        "description": "Кімнати спільного уроку. Нічого змінювати не треба."
+      },
+      "LIVE": {
+        "description": "Звідки брати свіжу версію дошки. Лишіть як є, і дошка оновлюватиметься сама."
+      }
+    }
+  }
 }

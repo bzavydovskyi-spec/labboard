@@ -1,0 +1,124 @@
+{
+ "files": [
+  {
+   "path": "/apple-touch-icon.png",
+   "hash": "5582fb17a8662a8cc28945aeb2975aa8",
+   "size": 44089,
+   "b64": 58788,
+   "type": "image/png"
+  },
+  {
+   "path": "/fonts-pdf.json",
+   "hash": "b6f3b5105f93be4d6f7c32ac53316967",
+   "size": 454436,
+   "b64": 605916,
+   "type": "application/json; charset=utf-8"
+  },
+  {
+   "path": "/icon-192.png",
+   "hash": "64c7611d43216f1371adefad548d565c",
+   "size": 57735,
+   "b64": 76980,
+   "type": "image/png"
+  },
+  {
+   "path": "/icon-512.png",
+   "hash": "e142e54e25cfece79dae275f60a96160",
+   "size": 309788,
+   "b64": 413052,
+   "type": "image/png"
+  },
+  {
+   "path": "/icon-maskable.png",
+   "hash": "84032f42e2dd3a7565bd81efa44db7b0",
+   "size": 269648,
+   "b64": 359532,
+   "type": "image/png"
+  },
+  {
+   "path": "/index.html",
+   "hash": "1bf30593859c4ec2acfc363e36603fd4",
+   "size": 1072003,
+   "b64": 1429340,
+   "type": "text/html; charset=utf-8"
+  },
+  {
+   "path": "/manifest.webmanifest",
+   "hash": "10fe0d961d603a8410ccc16a6aa9dd83",
+   "size": 862,
+   "b64": 1152,
+   "type": "application/manifest+json"
+  },
+  {
+   "path": "/sw.js",
+   "hash": "2c9fbeb486d5b63ec73f93aebbe8435d",
+   "size": 1533,
+   "b64": 2044,
+   "type": "text/javascript; charset=utf-8"
+  },
+  {
+   "path": "/vendor/MARCK-SCRIPT-OFL.txt",
+   "hash": "a4ebfe00b30e75d1077225e0c4d3d752",
+   "size": 4419,
+   "b64": 5892,
+   "type": "text/plain; charset=utf-8"
+  },
+  {
+   "path": "/vendor/PDFJS-LICENSE.txt",
+   "hash": "2b65d18520e1b9e533ee5f3d56a3be15",
+   "size": 10174,
+   "b64": 13568,
+   "type": "text/plain; charset=utf-8"
+  },
+  {
+   "path": "/vendor/pdf.min.mjs",
+   "hash": "8c199975e43d5a81ca1511596d2f236b",
+   "size": 398237,
+   "b64": 530984,
+   "type": "text/javascript; charset=utf-8"
+  },
+  {
+   "path": "/vendor/pdf.worker.min.mjs",
+   "hash": "8ecc6304e1f83928cf3e5c3a0f683e48",
+   "size": 1417586,
+   "b64": 1890116,
+   "type": "text/javascript; charset=utf-8"
+  }
+ ],
+ "assets": {
+  "run_worker_first": [
+   "/",
+   "/index.html"
+  ]
+ },
+ "metadata": {
+  "main_module": "worker.js",
+  "compatibility_date": "2025-11-01",
+  "bindings": [
+   {
+    "type": "durable_object_namespace",
+    "name": "ROOMS",
+    "class_name": "Room"
+   },
+   {
+    "type": "assets",
+    "name": "ASSETS"
+   },
+   {
+    "type": "plain_text",
+    "name": "LIVE",
+    "text": "https://raw.githubusercontent.com/bzavydovskyi-spec/labboard/main/public/index.html"
+   }
+  ],
+  "migrations": {
+   "new_tag": "v1",
+   "steps": [
+    {
+     "new_sqlite_classes": [
+      "Room"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -4,7 +4,9 @@
   "name": "labboard",
   "main": "src/worker.js",
   "compatibility_date": "2025-11-01",
-  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },
+  // Дошка оновлюється сама. Змінили щось під себе — зробіть LIVE порожньою: ""
+  "vars": { "LIVE": "https://raw.githubusercontent.com/bzavydovskyi-spec/labboard/main/public/index.html" },
   "durable_objects": { "bindings": [ { "name": "ROOMS", "class_name": "Room" } ] },
   "migrations": [ { "tag": "v1", "new_sqlite_classes": ["Room"] } ],
   "observability": { "enabled": false }
