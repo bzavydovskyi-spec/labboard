@@ -946,7 +946,92 @@ body.duo :is(#top,#tools,#props,#zoom,#selbar,#symbols,#symToggle,#mini,#strip,#
 @media (max-width:620px){ .tb-w{grid-template-columns:1fr} .tb-pick{max-width:none} }
 .bk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.05)} .bk-row span{flex:1;min-width:190px;font-size:13.5px;line-height:1.45;color:#c4cbd8} .bk-row b{display:block;font-size:14.5px}
 #wModal.ontop{z-index:42}
+
+/* ===== 2.8: показ можливостей, екран Функціоналу+, вибір «безкоштовно / Функціонал+» ===== */
+body.demo :is(#props,#symbols,#symToggle,#slidebar,#strip,#zoom,#mini,#emptyHint,#instCard,#dockPill,#apBar,#boxDrawer,#zenExit){display:none!important}
+body.demo #coach{bottom:auto;top:50%;transform:translateY(-54%);left:max(22px,env(safe-area-inset-left));width:360px;padding:22px 22px 18px;border-radius:24px;z-index:8}
+body.demo #coach h3{display:block;font-size:21px;line-height:1.28;margin:12px 0 10px;text-wrap:balance}
+body.demo #coach p{font-size:15.5px;line-height:1.55}
+#coach .co-bar{display:flex;gap:5px;flex:1;margin-right:14px} #coach .co-bar i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.16)} #coach .co-bar i.on{background:#f7bf3e}
+body.demo #coach .co-x{width:40px;height:40px;margin:-8px -8px -8px 0;display:grid;place-items:center;font-size:22px}
+#coach .co-plus{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#f5cf7c} #coach .co-free{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#7fe0b0}
+body.demo #coach .co-row{margin-top:18px;justify-content:stretch} body.demo #coach .co-row .btn{height:50px;font-size:16px} body.demo #coach .co-row .pri{flex:1} body.demo #coach .co-row .bk{width:50px;padding:0;flex:none}
+body.demo #curtain{transition:top .7s cubic-bezier(.3,.7,.2,1)} body.demo #curtain.drag{transition:none}
+@media (max-width:900px){
+  body.demo :is(#top,#tools){display:none!important}
+  body.demo #coach{top:auto;transform:none;left:0;right:0;bottom:0;width:auto;max-width:none;border-radius:24px 24px 0 0;padding:18px 20px calc(16px + env(safe-area-inset-bottom))}
+  body.demo #coach h3{font-size:19px;margin:12px 0 6px} body.demo #coach p{font-size:15px;line-height:1.5} body.demo #coach .co-row{margin-top:14px}
+}
+/* перший екран */
+#setupCard .hi-skip{display:block;margin:14px auto 0;padding:12px 16px;font-size:14.5px;font-weight:700;color:#c4cbd8;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){ #setupCard .pgrid.hi{grid-template-columns:1fr 1fr;gap:8px} #setupCard .hi .prof{padding:12px;gap:4px;border-radius:16px} #setupCard .hi .prof .em{width:36px;height:36px;font-size:19px;border-radius:11px} #setupCard .hi .prof b{font-size:14px;line-height:1.25} #setupCard .hi .prof>span:last-child{font-size:12px;line-height:1.35} }
+/* кнопка в панелі */
+#plusBtn{display:flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:12px;font-weight:800;font-size:13.5px;color:#1b1e2b;background:linear-gradient(135deg,#ffe08a,#f2b134 65%,#ffcf6a);white-space:nowrap} #plusBtn:hover{filter:brightness(1.06)} #plusBtn svg{width:17px;height:17px}
+body:is(.plus,.stud) #plusBtn{display:none} @media (max-width:1599px){ #plusBtn span{display:none} #plusBtn{padding:0;width:38px;justify-content:center} } body:is(.tb1,.tb2,.tb3) #plusBtn span{display:none} body:is(.tb4,.tb5,.tb6,.tb7,.tb8,.tb9) #plusBtn{display:none} @media (max-width:820px){ #plusBtn{display:none!important} }
+/* екран Функціоналу+ */
+#plusCard.p7.p8{max-width:880px!important}
+.p8 .sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px;padding:8px 0 6px}
+.p8 .sc-i{display:block;text-align:left;color:inherit;padding:0;background:none;border-radius:16px}
+.p8 .sc-p{display:block;position:relative;border-radius:14px;overflow:hidden;background:#fbf7ec;box-shadow:0 10px 24px -14px rgba(0,0,0,.7)} .p8 .sc-p>svg{display:block;width:100%;height:auto}
+.p8 .sc-i em{display:inline-block;margin-top:6px;font-style:normal;font-size:13.5px;font-weight:800;color:#f5cf7c;text-decoration:underline;text-underline-offset:3px} .p8 button.sc-i:hover em{color:#fff}
+.p8 .sc-i b{display:block;margin:10px 0 2px;font-size:15px;line-height:1.3;color:#fff} .p8 .sc-i>span:not(.sc-p){display:block;font-size:13.5px;line-height:1.45;color:#bcc5d4}
+.p8 .sc-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center;margin:8px 0 20px;padding:0} .p8 .sc-hero b{font-size:19px;margin:0 0 6px;display:block;color:#fff;line-height:1.3} .p8 .sc-hero p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#d4dae6}
+.p8 h4{margin:14px 0 6px;font-size:15px;color:#fff}
+.p8 .p7-l{gap:0 26px} .p8 .p7-top{padding-bottom:14px} .p8 .p7-buy .btn{max-width:360px;margin-left:auto}
+.p8 .p7-lab{margin:14px 0 4px;font-size:13.5px;color:#bcc5d4;line-height:1.5} .p8 a{color:#f5cf7c;font-weight:700;text-underline-offset:3px}
+.p8 .pen{stroke-dasharray:1;stroke-dashoffset:0} @media (prefers-reduced-motion:no-preference){ .modal.open .p8 .pen{animation:p8pen 1.5s ease-out both} .modal.open .p8 .pen.d2{animation-delay:.35s} } @keyframes p8pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (max-width:700px){ .p8 .sc{grid-template-columns:1fr 1fr;gap:16px 12px} .p8 .sc-hero{grid-template-columns:1fr;gap:12px} .p8 .sc-i b{font-size:14px} .p8 .sc-i>span:not(.sc-p){font-size:13px} .p8 .p7-buy .btn{max-width:none} }
+/* кінець показу */
+.of{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 0 10px} .of>div{border-radius:18px;padding:20px;background:rgba(255,255,255,.05)} .of>div.g{background:rgba(242,177,52,.1);box-shadow:inset 0 0 0 1.5px #f2b134}
+.of h3{margin:0;font-size:16px;color:#fff} .of .pr{display:block;margin:4px 0 12px;font-family:var(--display);font-size:25px;font-weight:700;color:#fff} .of .pr small{font-family:var(--font);font-size:14px;font-weight:700;color:#c4cbd8;margin-left:6px} .of .g .pr small{color:#f5cf7c}
+.of ul{list-style:none;margin:0;padding:0;display:grid;gap:9px} .of li{position:relative;padding-left:26px;font-size:14.5px;line-height:1.4;color:#dfe5f0} .of li svg{position:absolute;left:0;top:2px;width:17px;height:17px;color:#4fd69a} .of .g li svg{color:#f7bf3e}
+.of-b{display:grid;grid-template-columns:1fr 1fr;gap:16px} .of-b .btn{height:54px;font-size:16px}
+@media (max-width:560px){ .of{grid-template-columns:1fr;gap:10px} .of>div{padding:16px} .of>div.g{order:-1} .of .pr{margin:2px 0 10px;font-size:22px} .of-b{gap:10px} .of-b .btn{padding:0 8px;font-size:15px} }
+.lab-a{color:#f5cf7c;font-weight:700;text-underline-offset:3px}
+.sc-pic{flex:none;width:168px;border-radius:12px;overflow:hidden;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)} .sc-pic svg{display:block;width:100%;height:auto} @media (max-width:560px){ .sc-pic{width:110px} }
+.sc-x{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px} .sc-x button{flex:1;min-width:200px;min-height:48px;padding:8px 14px;border-radius:14px;font-size:14.5px;font-weight:800;color:#dfe5f1;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)} .sc-x .g{color:#1b1e2b;background:linear-gradient(135deg,#ffe08a,#f2b134 65%,#ffcf6a)} .sc-x button:hover{filter:brightness(1.1)}
+@media (max-width:560px){ #scDemo.sc-cont{gap:12px} #scDemo.sc-cont .sc-pic{width:92px} #scDemo.sc-cont b{font-size:15px} }
 </style>
+<!--LICH--><script>/* Лічильник LAB 1.0: анонімно рахує «зайшов → спробував → Купити → замовив → оплатив» і джерело. Не надсилає імен, ключів, відповідей чи ідентифікаторів. Працює лише на адресах LAB. ?lich=ni — не рахувати цей браузер, ?lich=tak — знову рахувати */
+(function(){try{
+var A='board',K='app',P='lb',U='https://lab-lichylnyk.b-zavydovskyi.workers.dev/e',H=location.hostname,Q=new URLSearchParams(location.search);
+if(!/^(labproject\.com\.ua|(svitlyachky|zhyvakhimiya|zhyvabio|raid200|labboard|zhyvafizyka|svyatolab)\.b-zavydovskyi\.workers\.dev)$/.test(H)&&!window.__lichTest)return;
+var L=localStorage,g=function(k){try{return JSON.parse(L.getItem(k)||'null')}catch(e){return null}},S=g('lab_lich'),q=[],tm=0;
+var first=!S;S=S||{};S.o=S.o||[];S.p=S.p||[];
+var save=function(){try{L.setItem('lab_lich',JSON.stringify(S))}catch(e){}};
+if(Q.has('lich')){S.off=Q.get('lich')==='ni'?1:0;save()}
+if(S.off||navigator.webdriver&&!window.__lichTest||/bot\b|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)&&!window.__lichTest)return;
+/* звідки прийшли: мітка utm_source → вбудований браузер → адреса попередньої сторінки */
+var clean=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9а-яіїєґ_.>-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)};
+var NET=[[/instagram/,'instagram'],[/facebook|fb\.(com|me)/,'facebook'],[/threads/,'threads'],[/tiktok/,'tiktok'],[/youtu/,'youtube'],[/telegram|(^|\.)t\.me$/,'telegram'],[/viber/,'viber'],[/chatgpt|openai/,'chatgpt'],[/google\./,'google'],[/bing\.|duckduckgo|yahoo|ecosia|yandex/,'poshuk'],[/labproject\.com\.ua$/,'lab'],[/b-zavydovskyi\.workers\.dev$/,'app']];
+var net=function(h){for(var i=0;i<NET.length;i++)if(NET[i][0].test(h))return NET[i][1]==='app'?'app-'+h.split('.')[0]:NET[i][1];return ''};
+var src=function(){var u=clean(Q.get('utm_source')),a=navigator.userAgent,h='';if(u)return {ig:'instagram',fb:'facebook',tg:'telegram'}[u]||u;
+ if(/Instagram/.test(a))return 'instagram';if(/FBAN|FBAV|FB_IAB/.test(a))return 'facebook';if(/musical_ly|TikTok|BytedanceWebview/i.test(a))return 'tiktok';if(/Viber/i.test(a))return 'viber';if(window.TelegramWebviewProxy||/Telegram/.test(a))return 'telegram';
+ try{h=new URL(document.referrer).hostname}catch(e){}if(!h||h===H)return '';return net(h)||clean(h.replace(/^www\./,''))};
+var c=src();if(c)S.s=c;save();
+var flush=function(){clearTimeout(tm);tm=0;if(!q.length)return;var b=JSON.stringify({a:A,s:S.s||'priamo',e:q.splice(0)});try{if(navigator.sendBeacon&&navigator.sendBeacon(U,b))return}catch(e){}try{fetch(U,{method:'POST',body:b,mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}};
+var ev=function(n,m){if(!navigator.onLine)return false;q.push(m?[n,m]:[n]);if(!tm)tm=setTimeout(flush,400);return true};
+var once=function(f,n){if(!S[f]&&ev(n)){S[f]=1;save()}};
+once('n','new');
+var day=function(){S=g('lab_lich')||S;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Kyiv'});if(S.v!==d&&ev('visit')){S.v=d;save()}};day();
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',function(){document.hidden?flush():day()});
+/* «спробував»: у додатку — 3 дотики й 30 секунд на екрані; на вітрині — перехід у додаток */
+var taps=0,sec=0;if(K==='app')document.addEventListener('pointerdown',function(){taps++},true);
+document.addEventListener('click',function(x){var a=(x.composedPath?x.composedPath():[]).filter(function(y){return y&&y.tagName==='A'&&y.href})[0];if(!a)return;var u;try{u=new URL(a.href)}catch(e){return}
+ if(u.hostname==='t.me'&&/zavydovsky_lab_bot/.test(u.pathname)&&/buy|xmas/.test(u.search))once('b','buy');
+ if(K==='lab'&&/\.b-zavydovskyi\.workers\.dev$/.test(u.hostname)){once('t','try');if(/buy|kupyty/.test(u.hash))once('b','buy');u.searchParams.set('utm_source',S.s&&S.s!=='lab'?'lab>'+S.s.replace(/^lab>/,''):'lab');a.href=u.href;flush()}},true);
+/* оплата: читаємо лише номер замовлення й суму, які LABPay зберіг у цьому браузері; номер нікуди не надсилається */
+var Y='labpay_'+P,own=function(){return (g(Y+'_own')||{}).code},ord=function(){return g(Y)||{}};
+if(first&&P){if(own())S.p.push(own());if(ord().code)S.o.push(ord().code);save()}
+var sum=function(){var n=parseInt(String(ord().price||'').replace(/[.,]\d.*$/,'').replace(/\D/g,''),10);return n>0&&n<1e5?n:0};
+var tick=function(){if(document.hidden)return;S=g('lab_lich')||S;sec+=2;if(K==='app'&&taps>2&&sec>=30)once('t','try');if(!P)return;
+ var h=document.getElementById('labpay');if(h&&h.shadowRoot&&h.shadowRoot.querySelector('form'))once('b','buy');
+ var o=ord();if(o.code&&S.o.indexOf(o.code)<0&&ev('order')){once('b','buy');S.o.push(o.code);S.m=sum();save()}
+ var d=o.key?o.code:own();if(d&&S.p.indexOf(d)<0&&ev('paid',S.m||sum())){S.p.push(d);save()}};
+if(K==='app')setInterval(tick,2000);
+if(K==='app'&&P)addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){var h=document.getElementById('labpay');if(h)tick0(h)}).observe(document.body,{childList:true})});
+function tick0(h){if(h.shadowRoot&&h.shadowRoot.querySelector('form'))once('b','buy')}
+}catch(e){}})();</script><!--/LICH-->
 </head>
 <body>
 <canvas id="board"></canvas>
@@ -1082,7 +1167,7 @@ body.duo :is(#top,#tools,#props,#zoom,#selbar,#symbols,#symToggle,#mini,#strip,#
 <div id="coach"></div>
 <div id="hub"></div>
 <div id="instCard"></div>
-<div id="emptyHint"><svg class="eh-mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="232" fill="#1b2747"/><path d="M226 830 C 360 868 560 872 800 818" stroke="#22c47a" stroke-width="32" fill="none" stroke-linecap="round"/><path d="M402 214 C 394 380 386 600 386 792 C 388 640 462 452 590 452 C 698 452 756 540 756 632 C 756 738 672 810 566 810 C 486 810 428 778 398 742" stroke="#fbf6ea" stroke-width="96" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="790" cy="298" r="58" fill="#f7bf3e"/></svg><h3>Чиста сторінка</h3><p>Пишіть пальцем, стилусом чи мишкою — або почніть із готового</p><div class="eh-row"><button data-eh="box">🧰 Скринька</button><button data-eh="lib">📚 Бібліотека</button><button data-eh="pdf">📄 PDF підручника</button><button data-eh="demo">🔬 Демо-урок</button></div><p style="font-size:12px;opacity:.8"><kbd>Ctrl</kbd> <kbd>K</kbd> — знайти будь-що · <kbd>?</kbd> — клавіші</p></div>
+<div id="emptyHint"><svg class="eh-mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="232" fill="#1b2747"/><path d="M226 830 C 360 868 560 872 800 818" stroke="#22c47a" stroke-width="32" fill="none" stroke-linecap="round"/><path d="M402 214 C 394 380 386 600 386 792 C 388 640 462 452 590 452 C 698 452 756 540 756 632 C 756 738 672 810 566 810 C 486 810 428 778 398 742" stroke="#fbf6ea" stroke-width="96" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="790" cy="298" r="58" fill="#f7bf3e"/></svg><h3>Чиста сторінка</h3><p>Пишіть пальцем, стилусом чи мишкою — або почніть із готового</p><div class="eh-row"><button data-eh="box">🧰 Скринька</button><button data-eh="lib">📚 Бібліотека</button><button data-eh="pdf">📄 PDF підручника</button><button data-eh="demo">🔬 Показ можливостей</button></div><p style="font-size:12px;opacity:.8"><kbd>Ctrl</kbd> <kbd>K</kbd> — знайти будь-що · <kbd>?</kbd> — клавіші</p></div>
 <div id="reactbar"></div>
 <div id="recbar"><span class="dot"></span><span id="recT">00:00</span><button class="ib" id="recStudio" title="Сховати зайві панелі під час запису">🎬 Студія</button><button class="ib" id="recP" title="Пауза"></button><button class="ib" id="recS" title="Зупинити запис">■ Стоп</button></div>
 <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
@@ -1097,7 +1182,7 @@ body.duo :is(#top,#tools,#props,#zoom,#selbar,#symbols,#symToggle,#mini,#strip,#
   <button class="t-only" data-act="open" data-i="open">Відкрити урок із файлу</button>
   <button class="t-only" data-act="lib" data-i="lib">Бібліотека уроків</button>
   <button class="t-only" data-act="share" data-i="users">Поділитися уроком за посиланням</button>
-  <button class="t-only" data-act="demo" data-i="spark">Демо-урок «Клітина»</button>
+  <button class="t-only" data-act="demo" data-i="spark">Показ можливостей</button>
   <button data-act="image" data-i="image">Вставити скрін / фото / зображення</button>
   <button class="plus" data-act="play" data-i="replay">Відтворити хід розв'язку</button>
   <hr>
@@ -1169,8 +1254,10 @@ body.duo :is(#top,#tools,#props,#zoom,#selbar,#symbols,#symToggle,#mini,#strip,#
 
 <div class="modal" id="aboutModal"><div class="card">
   <h2><span style="color:#f2b134">LAB</span>Board</h2>
-  <p class="sub">Проєкт LAB Богдана Завидовського · версія 2.7</p>
+  <p class="sub">Проєкт LAB Богдана Завидовського · версія 2.8.2</p>
   <p>Легка дошка для уроків, репетиторства й навчання. <b>Працює без інтернету</b> — усе зберігається на цьому пристрої автоматично.</p>
+  <p>Усі додатки проєкту: <a class="lab-a" href="https://labproject.com.ua/" target="_blank" rel="noopener">labproject.com.ua</a></p>
+  <p>Ваші уроки нікуди не надсилаються. Сайт лише рахує кількість відвідувань і покупок, без імен і відповідей.</p>
   <p><b>Як встановити:</b> у Chrome / Edge — «Меню → Встановити LABBoard»; на iPhone / iPad — Safari → «Поділитися» → «На початковий екран».</p>
   <p><b>Жести:</b> один палець / стилус — писати; два пальці — рухати й масштабувати дошку. Якщо пишете стилусом, дотики долонею ігноруються.</p>
   <div class="keys">
@@ -2666,7 +2753,7 @@ $('#mainMenu').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b) return; hideMenus();
   ({pdf:exportPDF,png:exportPNG,save:saveLessonFile,open:()=>$('#openInput').click(),image:openImgMenu,play:startPlayback,
     clear:clearPage,delpage:deletePage,new:newLesson,install:doInstall,setup:()=>openSetup('profile'),unlock:unlockAll,kons:openKonspekt,server:openServer,plus:()=>openPlus(),about:()=>openModal('#aboutModal'),
-    lib:()=>openLibrary(),share:()=>shareLesson(),demo:startDemo,cmdk:openCmdK,strip:()=>toggleStrip(),slides:addSlide,curtain:()=>toggleCurtain(),spot:()=>toggleSpot(),rec:startRecording,mode:()=>setUiMode(CFG.ui==='lesson'?'prep':'lesson')})[b.dataset.act]();
+    lib:()=>openLibrary(),share:()=>shareLesson(),demo:()=>startDemo(),cmdk:openCmdK,strip:()=>toggleStrip(),slides:addSlide,curtain:()=>toggleCurtain(),spot:()=>toggleSpot(),rec:startRecording,mode:()=>setUiMode(CFG.ui==='lesson'?'prep':'lesson')})[b.dataset.act]();
 });
 function clearPage(){ const p=page(); if(!p.objects.length) return; pushHistory(); p.objects=[]; st.sel.clear(); changed(); toast('Сторінку очищено','Повернути',undo); }
 function deletePage(){
@@ -3285,10 +3372,11 @@ function rebuildDock(){ buildTools(); requestAnimationFrame(layoutUI); setTool(C
 function openSetup(step,first){
   const card=$('#setupCard'); openModal('#setupModal');
   if(step==='profile'){
-    card.innerHTML=`<h2>${first?'Вітаємо в LABBoard 👋':'Ваш профіль'}</h2><p class="sub">Оберіть, хто ви, — і дошка підлаштує розлінування, символи та інструменти. Змінити можна будь-коли.</p>
-      <div class="pgrid">${Object.entries(PROFILES).map(([id,P])=>`<button class="prof ${CFG.profile===id?'sel':''}" data-p="${id}"><span class="em">${P.em}</span><b>${P.name}</b><span>${P.desc}</span></button>`).join('')}</div>
-      <div class="row">${first?'':'<button class="btn" data-close>Закрити</button>'}</div>`;
-    card.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ applyProfile(b.dataset.p); openSetup('panel',first); });
+    card.innerHTML=`<h2>${first?'Вітаємо в LABBoard!':'Ваш профіль'}</h2><p class="sub">${first?'Що ви викладаєте? Підлаштуємо дошку й одразу покажемо, що вона вміє.':'Оберіть, хто ви, і дошка підлаштує розлінування, символи та інструменти. Змінити можна будь-коли.'}</p>
+      <div class="pgrid ${first?'hi':''}">${Object.entries(PROFILES).map(([id,P])=>`<button class="prof ${CFG.profile===id?'sel':''}" data-p="${id}"><span class="em">${P.em}</span><b>${P.name}</b><span>${P.desc}</span></button>`).join('')}</div>
+      ${first?'<button class="hi-skip" id="hiSkip">Пропустити й одразу писати</button>':'<div class="row"><button class="btn" data-close>Закрити</button></div>'}`;
+    if(first) $('#hiSkip').onclick=()=>{ applyProfile('uni'); CFG.demoSeen=1; saveCfg(); $('#setupModal').classList.remove('open'); toast('Дошка ваша. Показ можливостей: Меню → «Показ можливостей»'); };
+    card.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ applyProfile(b.dataset.p); if(first){ $('#setupModal').classList.remove('open'); startDemo(); } else openSetup('panel',first); });
     return;
   }
   if(step==='panel'){
@@ -3437,7 +3525,7 @@ function renderSolo(card){
 
 /* ---------- Заставка ---------- */
 let splashDone=null; const splashP=new Promise(r=>splashDone=r);
-function hideSplash(){ const sp=$('#splash'); if(!sp||sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(()=>{ sp.remove(); splashDone(); },650); }
+function hideSplash(){ const sp=$('#splash'); if(!sp||sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(splashDone,120); setTimeout(()=>sp.remove(),650); }
 (function(){ const sp=$('#splash'); if(!sp){ splashDone(); return; }
   if(/[?&]nosplash/.test(location.search)){ sp.remove(); splashDone(); return; }
   sp.addEventListener('click',hideSplash); setTimeout(hideSplash,3800);
@@ -4364,7 +4452,7 @@ function cmdList(){
   add('Роздати завдання кожному учню',distributeTask,{em:'📋',gr:'Урок',kw:'копія пісочниця самостійна',plus:1});
   add('Огляд робіт учнів',fitFrames,{em:'🔲',gr:'Урок',kw:'пісочниці мініатюри'});
   add('Хімічні формули автоматично',()=>{ CFG.chem=!chemOn(); saveCfg(); updateProps(); toast(chemOn()?'H₂O Формули форматуються самі: H2SO4 → H₂SO₄, -> → →':'Автоформат формул вимкнено'); },{em:'⚗',gr:'Вигляд',kw:'індекс хімія рівняння'});
-  add('Демо-урок «Клітина» з провідником',startDemo,{em:'🔬',gr:'Урок',kw:'навчання як користуватися тур'});
+  add('Показ можливостей',()=>startDemo(),{em:'🔬',gr:'Урок',kw:'навчання як користуватися тур'});
   add('Поділитися уроком за посиланням',()=>shareLesson(),{em:'🔗',gr:'Урок',kw:'надіслати колегам посилання telegram'});
   add('Конструктор молекул',openMolecules,{em:'⚛',gr:'Віджет · Хімія',kw:'молекула модель атом кулясто',plus:1});
   add('Бібліотека уроків',openLibrary,{ic:'lib',gr:'Урок',kw:'шаблон збережені'}); add('Зберегти урок у бібліотеку',()=>openLibrary(true),{ic:'lib',gr:'Урок',kw:'шаблон'});
@@ -4433,7 +4521,7 @@ function updateSlideBar(){
   $('#slN').textContent=st.slideIdx<0?`${S.length} кадр.`:`Кадр ${st.slideIdx+1}/${S.length}`;
 }
 flyTo=function(r,ms=750){
-  const v=page().view, coach=$('#coach').classList.contains('open')&&W>900, L=coach?400:24, R=24, T=74, B=W>820?160:130;
+  const v=page().view, {L,R,T,B}=DM.on?demoIns():{L:24,R:24,T:74,B:W>820?160:130};
   const s1=clamp(Math.min((W-L-R)/r.w,(H-T-B)/r.h),0.1,8), ax=L+(W-L-R)/2, ay=T+(H-T-B)/2;
   const to={s:s1,x:r.x+r.w/2-ax/s1,y:r.y+r.h/2-ay/s1}, from={...v}, t0=performance.now();
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -4447,7 +4535,7 @@ flyTo=function(r,ms=750){
 function slideGo(d){
   const S=slidesOf(); if(!S.length){ toast('На цій сторінці ще немає кадрів. Меню → «Додати кадр-слайд» або Ctrl+K'); return; }
   let i=(st.slideIdx??-1)+d; if(i>=S.length){ if(st.cur<st.pages.length-1){ goPage(st.cur+1); const S2=slidesOf(); if(S2.length){ st.slideIdx=0; flyTo(S2[0]); } updateSlideBar(); return; } i=S.length-1; toast('Це останній кадр'); }
-  if(i<0) i=0; st.slideIdx=i; flyTo(S[i]); updateSlideBar(); coachSync();
+  if(i<0) i=0; st.slideIdx=i; flyTo(S[i]); updateSlideBar();
   if(Sync.open&&Sync.role==='teacher'&&!FOL.on&&!slideGo.hinted){ slideGo.hinted=1; toast('Порада: увімкніть «Слідкуйте за мною» — і учні летітимуть разом із вами','Увімкнути',()=>setFollow(true)); }
 }
 function delSlide(){ const S=slidesOf(); if(!S.length) return; const i=st.slideIdx>=0?st.slideIdx:S.length-1; const rm=S.splice(i,1)[0]; st.slideIdx=Math.min(i,S.length-1); scheduleSave(); invalidate(); updateSlideBar(); toast('Кадр видалено','Повернути',()=>{ S.splice(i,0,rm); scheduleSave(); invalidate(); updateSlideBar(); }); }
@@ -4637,81 +4725,6 @@ function featKey(e){
 (async()=>{ await splashP; while(!booted||!page()) await new Promise(r=>setTimeout(r,60));
   setUiMode(CFG.ui==='lesson'?'lesson':'prep',true); refreshChalkItem(); updateSlideBar();
   if(LS_get('kreida-strip','0')==='1'&&isTeacherish()) toggleStrip(true);
-})();
-
-/* ---------- Демо-урок «Клітина» з провідником ---------- */
-function demoText(v,x,y,s,c,f){ const m=drawRich(null,v,0,0,s,null,f); const o={id:newId(),t:'x',x,y,s,c:c||'#17223f',v,bw:m.w,bh:m.h}; if(f) o.f=f; return o; }
-function demoNote(v,x,y,c,w=230,h=200){ return {id:newId(),t:'n',x,y,w,h,c:c||'#f8e58c',v}; }
-function demoStamp(id,cx,cy,k){ const it=Object.values(BOX).flatMap(t=>t.items).find(i=>i.id===id); if(!it) return []; const sv=st.color; st.color='#17223f'; let objs; try{ objs=flatObjs(it.make()); }finally{ st.color=sv; }
-  const ub=union(objs.map(o=>({...o}))), g=newId(), ox=(ub[0]+ub[2])/2, oy=(ub[1]+ub[3])/2;
-  return objs.map(o=>{ let n=scaleObj({...o},ox,oy,k); delete n.np; n=translateObj(n,cx-ox,cy-oy); n.id=newId(); n.g=g; if(n.t==='x'){ const m=drawRich(null,n.v,0,0,n.s,null,n.f); n.bw=m.w; n.bh=m.h; } return n; }); }
-function buildDemoPage(){
-  const F=[0,1,2,3,4].map(i=>({id:newId(),x:-600+i*2200,y:-380,w:1200,h:720})), O=[];
-  const fx=(i,dx)=>F[i].x+dx, fy=(i,dy)=>F[i].y+dy;
-  // 1. Титул
-  O.push(demoText('Клітина — одиниця життя',fx(0,90),fy(0,150),66,'#17223f'));
-  O.push(demoText('Демо-урок LABBoard · 5 хвилин · 7 клас',fx(0,94),fy(0,250),28,'#5b6680'));
-  O.push(...demoStamp('dna',fx(0,300),fy(0,480),1.2));
-  O.push(demoNote('Це ваш перший урок у LABBoard. Тут усе можна змінювати, стирати й дописувати 🙂',fx(0,790),fy(0,330),'#f8e58c',260,230));
-  O.push(demoText('Тисніть «Далі» →',fx(0,800),fy(0,610),34,'#1d6fe0','h'));
-  // 2. Будова клітини
-  O.push(demoText('1. Будова тваринної клітини',fx(1,70),fy(1,60),44,'#17223f'));
-  O.push(...demoStamp('cell',fx(1,520),fy(1,400),1.55));
-  O.push(demoNote('Обведіть ядро колом і на мить затримайте перо ⭕',fx(1,930),fy(1,190),'#bcdcf2',220,200));
-  // 3. Тест
-  O.push(demoText('2. Перевірте себе',fx(2,70),fy(2,60),44,'#17223f'));
-  O.push(qMake('test','Яка органела синтезує АТФ?',['Рибосома','Мітохондрія','Ядро','Лізосома'],1,{id:newId(),x:fx(2,70),y:fy(2,170),w:520,s:24}));
-  O.push(qMake('tf','У рослинних клітинах є клітинна стінка',[],true,{id:newId(),x:fx(2,640),y:fy(2,170),w:490,s:24}));
-  // 4. Шторка
-  O.push(demoText('3. Подумайте',fx(3,70),fy(3,60),44,'#17223f'));
-  O.push(demoText('Чим рослинна клітина відрізняється\nвід тваринної? Назвіть три ознаки.',fx(3,70),fy(3,140),34,'#33405e'));
-  O.push(demoText('✓ клітинна стінка з целюлози\n✓ хлоропласти — тут іде фотосинтез\n✓ велика центральна вакуоля',fx(3,90),fy(3,430),34,'#16a05d','h'));
-  // 5. Ваша черга
-  O.push(demoText('4. Ваша черга',fx(4,70),fy(4,60),44,'#17223f'));
-  O.push({id:newId(),t:'r',x1:fx(4,70),y1:fy(4,150),x2:fx(4,640),y2:fy(4,620),c:'#9aa6bd',w:3,ls:'dash'});
-  O.push(demoText('Намалюйте тут свою клітину ✏️',fx(4,110),fy(4,180),28,'#5b6680','h'));
-  O.push(demoNote('Права кнопка мишки або утримати перо — кругове меню з кольорами',fx(4,700),fy(4,150),'#f7c6d3',230,190));
-  O.push(demoNote('Ctrl+K — знайти будь-що: «таймер», «ДНК», «графік»',fx(4,950),fy(4,150),'#bfe8b8',220,190));
-  O.push(demoNote('Перевернули стилус — стираєте верхнім кінцем',fx(4,700),fy(4,380),'#f6cf9d',230,190));
-  O.push(demoNote('Меню → «Демо-урок» відкриє цей урок знову',fx(4,950),fy(4,380),'#d9cdf4',220,190));
-  for(const o of O) if(o.t==='q'){ o.h=qLayout(o).h; delete o._ql; }
-  return mkPage({paper:'dots',board:3,objects:O,slides:F});
-}
-const COACH=[
-  {t:'Вітаємо в LABBoard 👋',d:'Це демо-урок «Клітина». Так виглядає урок на LABBoard: кадри, тести, шторка. Тисніть «Далі» або → на клавіатурі — дошка плавно перелетить.'},
-  {t:'Розумні фігури',d:'Візьміть маркер і обведіть ядро колом. Наприкінці на мить затримайте перо — коло стане рівним. Так само працюють трикутник, прямокутник і стрілка.',on:()=>{ setTool('pen'); setColor('#e63946'); }},
-  {t:'Тест, що перевіряє сам',d:'Торкніться відповіді — картка одразу покаже, чи правильно. На спільному уроці ви бачите, хто з учнів що відповів.',plus:1},
-  {t:'Шторка',d:'Відповідь сховано. Потягніть ручку шторки вниз — і відкривайте поступово, рядок за рядком.',plus:1,on:()=>{ toggleCurtain(true,true); const a=page().objects.find(o=>o.t==='x'&&o.v.startsWith('✓ клітинна')); if(a){ const y=toScreen(a.x,a.y)[1]; $('#curtain').style.top=Math.max(80,y-14)+'px'; } }},
-  {t:'Ваша черга',d:'Права кнопка мишки чи утримання пера — кругове меню. Ctrl+K — пошук будь-чого. Спробуйте намалювати клітину в рамці.',on:()=>{ setTool('pen'); setColor(isDark(page().board)?'#ffffff':'#1a1a2e'); }},
-  {t:'Готово! 🎉',d:'Тепер ви знаєте головне. Тести, кадри й шторка — у Функціоналі+ (199 грн назавжди, купити можна просто тут). Демо завжди можна відкрити знову: Меню → «Демо-урок».',last:1}
-];
-let coachStep=-1;
-function startDemo(){
-  const pg=buildDemoPage(), p=page(), empty=st.pages.length===1&&!p.objects.length;
-  if(empty) st.pages=[pg]; else st.pages.push(pg);
-  CFG.demoSeen=1; saveCfg(); if(CFG.ui==='lesson') setUiMode('prep',true);
-  goPage(st.pages.indexOf(pg)); coachStep=-1; coachGo(0);
-}
-function coachGo(i){
-  if($('#curtain').classList.contains('open')&&i!==3) toggleCurtain(false);
-  coachStep=i; const s=COACH[i], S=slidesOf(), el=$('#coach'); el.classList.add('open');
-  if(S.length&&i<S.length&&!s.last){ st.slideIdx=i; flyTo(S[i],i===0?10:750); updateSlideBar(); }
-  el.innerHTML=`<div class="co-hd"><span class="co-n">${i+1} / ${COACH.length}</span><button class="co-x" title="Закрити провідник">×</button></div><h3>${s.t}${s.plus&&!PLUS.active?' <span class="plus-chip">PLUS</span>':''}</h3><p>${s.d}</p>
-    <div class="co-row">${s.last?`<button class="btn" id="coPlus">Що у Функціоналі+</button><button class="btn pri" id="coNew">Почати свій урок</button>`:`${i>0?'<button class="btn" id="coBack">←</button>':''}<button class="btn pri" id="coNext">Далі →</button>`}</div>
-    <div class="co-dots">${COACH.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}</div>`;
-  el.classList.add('open'); el.querySelector('.co-x').onclick=closeCoach;
-  const nx=$('#coNext'); if(nx) nx.onclick=()=>coachGo(i+1); const bk=$('#coBack'); if(bk) bk.onclick=()=>coachGo(i-1);
-  const pl=$('#coPlus'); if(pl) pl.onclick=()=>openPlus(); const nw=$('#coNew'); if(nw) nw.onclick=()=>{ closeCoach(); const old=st.pages, oc=st.cur; st.pages=[newPage(page())]; goPage(0); toast('Чиста дошка — творіть! Демо: Меню → «Демо-урок»','Повернути демо',()=>{ st.pages=old; goPage(oc); }); };
-  if(s.on) setTimeout(s.on,i===0?0:800);
-}
-function closeCoach(){ $('#coach').classList.remove('open'); coachStep=-1; if($('#curtain').classList.contains('open')) toggleCurtain(false); }
-function coachSync(){ if(coachStep<0||!$('#coach').classList.contains('open')) return; const i=st.slideIdx; if(i>=0&&i!==coachStep&&i<COACH.length-1){ coachStep=i; const sv=flyTo; flyTo=()=>{}; try{ coachGo(i); }finally{ flyTo=sv; } } }
-(async()=>{ await splashP; while(!booted||!page()) await new Promise(r=>setTimeout(r,80));
-  if(CFG.demoSeen||Sync.role||location.hash.includes('r=')||SHARE_ID) return;
-  const p=page(); if(st.pages.length>1||p.objects.length) return;
-  while(document.querySelector('.modal.open')) await new Promise(r=>setTimeout(r,300));
-  await new Promise(r=>setTimeout(r,350)); while(action) await new Promise(r=>setTimeout(r,200));
-  if(Sync.role||CFG.demoSeen||st.pages.length>1||page().objects.length){ CFG.demoSeen=1; saveCfg(); return; } startDemo();
 })();
 
 /* =========================================================
@@ -5047,7 +5060,7 @@ const NETS={
    ========================================================= */
 /* ---------- Хаб замість довгого меню ---------- */
 const HUB=[
-  {t:'Урок',ic:'lib',items:[['new','plus','Новий урок'],['lib','lib','Бібліотека уроків'],['demo','spark','Демо-урок «Клітина»'],['share','users','Поділитися за посиланням'],['open','open','Відкрити з файлу'],['save','save','Зберегти у файл','Ctrl+S']]},
+  {t:'Урок',ic:'lib',items:[['new','plus','Новий урок'],['lib','lib','Бібліотека уроків'],['demo','spark','Показ можливостей'],['share','users','Поділитися за посиланням'],['open','open','Відкрити з файлу'],['save','save','Зберегти у файл','Ctrl+S']]},
   {t:'Вставити',ic:'image',items:[['image','image','Скрін, фото, картинка','I'],['pdf','pdffile','PDF підручника чи аркуша',0,1],['bg','image','Фото як фон'],['box','box','Предметна скринька','B'],['mol','spark','Конструктор молекул',0,1]]},
   {t:'Показ і запис',ic:'slides',items:[['slides','slides','Додати кадр-слайд',0,1],['curtain','curtain','Шторка',0,1],['spot','spot','Прожектор',0,1],['rec','camera','Мікровідео зі звуком',0,1],['play','replay','Відтворити хід розв\'язку',0,1],['zen','eyeoff','Чиста дошка','Tab']]},
   {t:'Експорт',ic:'pdf',items:[['expdf','pdf','PDF — усі сторінки'],['kons','pdf','Конспект з обкладинкою'],['png','image','PNG — ця сторінка']]},
@@ -5065,7 +5078,7 @@ function renderHub(){
   $('#hub').innerHTML=`<button class="hub-search" id="hubSearch">${svg('search')}<span>Знайти дію чи штамп…</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
     <div class="hub-grid">${HUB.map(s=>{ const its=s.items.filter(([a])=>!(stud&&TEACHER_ONLY_ACT.has(a))&&!(a==='install'&&!installEvt)); if(!its.length) return '';
       return `<section><h4>${svg(s.ic)}${s.t}</h4>${its.map(([a,ic,n,k,pl])=>`<button data-ha="${a}">${svg(ic)}<span>${n}</span>${pl&&!plus?'<i class="plus-chip">PLUS</i>':k?`<kbd>${k}</kbd>`:''}</button>`).join('')}</section>`; }).join('')}</div>
-    <div class="hub-foot"><button data-ha="plus" class="hf ${plus?'ok':'buy'}">${plus?'✦ Функціонал+ активовано':'✦ Функціонал+ · 199 грн назавжди'}</button><button data-ha="server" class="hf"><i class="dot ${srv?'':'wait'}"></i>${srv?'Сервер підключено':'Свій сервер не підключено'}</button><span class="hv">LABBoard 2.7 · проєкт LAB</span></div>`;
+    <div class="hub-foot"><button data-ha="plus" class="hf ${plus?'ok':'buy'}">${plus?'✦ Функціонал+ активовано':'✦ Функціонал+ · 199 грн назавжди'}</button><button data-ha="server" class="hf"><i class="dot ${srv?'':'wait'}"></i>${srv?'Сервер підключено':'Свій сервер не підключено'}</button><span class="hv">LABBoard 2.8.2 · <a class="lab-a" href="https://labproject.com.ua/" target="_blank" rel="noopener">labproject.com.ua</a></span></div>`;
 }
 function toggleHub(on){ const h=$('#hub'), v=on!==undefined?on:!h.classList.contains('open'); hideMenus(); closeRadial(); if(v){ commitText(); renderHub(); } h.classList.toggle('open',v); $('#menuBtn').classList.toggle('on',v); }
 $('#menuBtn').onclick=e=>{ e.stopPropagation(); toggleHub(); };
@@ -5177,7 +5190,7 @@ const ONLINE_ACT=new Set(['share','server','plus']);
 if(EDITION==='school') document.body.classList.add('ed-school');
 { const _rh=renderHub; renderHub=function(){ _rh(); if(EDITION!=='school') return; const h=$('#hub');
     h.querySelectorAll('[data-ha]').forEach(b=>{ if(ONLINE_ACT.has(b.dataset.ha)&&b.closest('.hub-grid')) b.remove(); });
-    const f=h.querySelector('.hub-foot'); if(f) f.innerHTML='<button class="hf buy" id="hubFb">💬 Відгук тестувальника</button><span class="hf" style="background:none;color:#f5cf7c">🧪 Тестова версія для вчителів ліцею</span><span class="hv">LABBoard 2.7 · школа</span>';
+    const f=h.querySelector('.hub-foot'); if(f) f.innerHTML='<button class="hf buy" id="hubFb">💬 Відгук тестувальника</button><span class="hf" style="background:none;color:#f5cf7c">🧪 Тестова версія для вчителів ліцею</span><span class="hv">LABBoard 2.8.2 · школа</span>';
     const fb=$('#hubFb'); if(fb) fb.onclick=()=>{ toggleHub(false); openFeedback(); }; }; }
 { const _cl=cmdList; cmdList=function(){ const L=_cl(); if(EDITION!=='school') return L; const bad=/сервер|Поділитися уроком|спільний урок|Роздати завдання|Огляд робіт|Хто що написав|Підсумок вправ|Функціонал\+/i; const out=L.filter(c=>!bad.test(c.name)); out.push({name:'Відгук тестувальника',run:openFeedback,em:'💬',ic:'',gr:'Довідка',kw:'помилка ідея баг',key:''}); return out; }; }
 { const _os=openSettings; openSettings=function(){ _os(); if(EDITION!=='school') return; const a=$('#wCard .set-acc'); if(a) a.innerHTML='<button class="btn pri" id="setFb">💬 Відгук тестувальника</button><button class="btn" id="setKeys2">⌨ Гарячі клавіші</button>'; const x=$('#setFb'); if(x) x.onclick=openFeedback; const k=$('#setKeys2'); if(k) k.onclick=openKeys; }; }
@@ -5195,7 +5208,7 @@ function openFeedback(){
   $('#fbSend').onclick=async()=>{ const t=$('#fbText').value.trim(); if(!t){ $('#fbText').focus(); toast('Напишіть кілька слів'); return; } const nm=$('#fbName').value.trim(); if(nm) LS.set('kreida-name',nm);
     const ua=navigator.userAgent, dev=/iPad|iPhone/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'macOS':/CrOS/.test(ua)?'ChromeOS':'інше';
     const br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'?';
-    const msg=`#LABBoard_тест ${kind}\n${t}\n\n— ${nm||'вчитель ліцею'}\nВерсія: 2.7 ${EDITION||'повна'} · ${dev}, ${br} · екран ${screen.width}×${screen.height} (вікно ${innerWidth}×${innerHeight})${matchMedia('(display-mode: standalone)').matches?' · встановлено':''}${navigator.maxTouchPoints>0?' · сенсор':''}`;
+    const msg=`#LABBoard_тест ${kind}\n${t}\n\n— ${nm||'вчитель ліцею'}\nВерсія: 2.8.2 ${EDITION||'повна'} · ${dev}, ${br} · екран ${screen.width}×${screen.height} (вікно ${innerWidth}×${innerHeight})${matchMedia('(display-mode: standalone)').matches?' · встановлено':''}${navigator.maxTouchPoints>0?' · сенсор':''}`;
     try{ await navigator.clipboard.writeText(msg); }catch(_){}
     window.open('https://t.me/zavydovsky_lab_bot','_blank','noopener'); $('#wModal').classList.remove('open'); toast('Відгук скопійовано — вставте його в бот і надішліть 🙏'); };
 }
@@ -5214,10 +5227,7 @@ function showInstallCard(){
 addEventListener('beforeinstallprompt',()=>{ setTimeout(()=>{ if(booted) showInstallCard(); },3500); });
 (async()=>{ await splashP; await new Promise(r=>setTimeout(r,4500)); if(isIOS()) showInstallCard(); })();
 addEventListener('appinstalled',()=>{ $('#instCard').classList.remove('open'); toast('🎉 LABBoard встановлено! Шукайте значок серед програм'); });
-if(EDITION==='school'){ COACH[COACH.length-1].d='Тепер ви знаєте головне. Помітили помилку чи маєте ідею — Меню → «Відгук тестувальника». Демо завжди можна відкрити знову: Меню → «Демо-урок».';
-  COACH.forEach(s=>{ s.plus=0; s.d=s.d.replace(' На спільному уроці ви бачите, хто з учнів що відповів.',''); });
-  const _cg=coachGo; coachGo=function(i){ _cg(i); const b=$('#coPlus'); if(b){ b.textContent='💬 Відгук'; b.onclick=()=>{ closeCoach(); openFeedback(); }; } }; }
-
+/*SCH*/
 /* ---------- Термін дії тестової версії ---------- */
 (()=>{ const EXP=window.LAB_EXPIRES?Date.parse(window.LAB_EXPIRES):0; if(!EXP) return;
   const now=()=>{ const t=Date.now(), seen=+LS_get('kreida-seen','0'); if(t>seen) LS.set('kreida-seen',String(t)); return Math.max(t,seen); };
@@ -5353,24 +5363,27 @@ async function openStartCard(){
   const card=$('#wCard'); openModal('#wModal'); card.style.maxWidth='620px'; const P=st.pages.find(p=>p.objects.length)||page(), ts=lastEdit();
   const lib=await libMeta(), rec=await recMeta();
   card.innerHTML=`<button class="mx" data-close title="Закрити" aria-label="Закрити"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="sc-head"><span class="sc-hi">З поверненням!</span><h2>Що сьогодні?</h2></div>
-    <button class="sc-cont" id="scCont"><img alt="" src="${pageThumb(P,320,180)}"><span><i>Продовжити</i><b>«${esc(lessonTitle())}»</b><em>${pagesTxt(st.pages.length)}${ts?' · '+agoTxt(ts):''}</em></span><span class="sc-go">→</span></button>
+    ${!hasContent()?`<button class="sc-cont" id="scDemo"><span class="sc-pic">${PLUS_SC[0].p()}</span><span><i>Хвилина часу</i><b>Показ можливостей</b><em>Що вміє дошка на прикладі вашого предмета</em></span><span class="sc-go">→</span></button>`:`<button class="sc-cont" id="scCont"><img alt="" src="${pageThumb(P,320,180)}"><span><i>Продовжити</i><b>«${esc(lessonTitle())}»</b><em>${pagesTxt(st.pages.length)}${ts?' · '+agoTxt(ts):''}</em></span><span class="sc-go">→</span></button>`}
     <div class="sc-row">
-      <button class="sc-b pri" id="scNew"><span>✨</span><b>Новий урок</b><i>чиста дошка, попередній — у «Нещодавніх»</i></button>
+      <button class="sc-b pri" id="scNew"><span>✨</span><b>Новий урок</b><i>${hasContent()?'чиста дошка, попередній — у «Нещодавніх»':'одразу до чистої дошки'}</i></button>
       <button class="sc-b" id="scLib"><span>📚</span><b>Бібліотека</b><i>${lib.length?pagesTxt(lib.length).replace(/сторін\S*/,'')+'збережених уроків':'ваші шаблони уроків'}</i></button>
     </div>
     ${rec.length?`<div class="sc-rec"><h4>Нещодавні</h4><div class="sc-rl">${rec.slice(0,4).map(r=>`<button class="sc-r" data-rid="${r.id}"><img alt="" src="${r.thumb||''}"><b>${esc(r.name)}</b><i>${agoTxt(r.ts)}</i></button>`).join('')}</div></div>`:''}
+    ${!PLUS.active&&canBuy||hasContent()?`<div class="sc-x">${hasContent()?'<button id="scDemo">Показ можливостей</button>':''}${!PLUS.active&&canBuy?`<button class="g" id="scPlus">Функціонал+ за ${PRICE} назавжди</button>`:''}</div>`:''}
     <label class="sc-ask"><input type="checkbox" id="scNoAsk"> Не питати — одразу продовжувати (змінити можна в Налаштуваннях)</label>`;
   const done=()=>{ if($('#scNoAsk').checked){ CFG.startAsk='continue'; saveCfg(); } $('#wModal').classList.remove('open'); };
-  $('#scCont').onclick=()=>{ done(); try{ localStorage.setItem('kreida-edit-ts',String(Date.now())); }catch(_){} };
+  if($('#scDemo')) $('#scDemo').onclick=()=>{ done(); startDemo(); }; if($('#scPlus')) $('#scPlus').onclick=()=>{ done(); openPlus(); };
+  if($('#scCont')) $('#scCont').onclick=()=>{ done(); try{ localStorage.setItem('kreida-edit-ts',String(Date.now())); }catch(_){} };
   $('#scNew').onclick=async()=>{ done(); await startFresh(); };
   $('#scLib').onclick=()=>{ done(); openLibrary(); };
   card.querySelectorAll('[data-rid]').forEach(b=>b.onclick=()=>{ done(); openRecent(b.dataset.rid); });
 }
-(async()=>{ while(typeof booted==='undefined'||!booted) await new Promise(r=>setTimeout(r,120)); await splashP; await new Promise(r=>setTimeout(r,500));
+(async()=>{ while(typeof booted==='undefined'||!booted) await new Promise(r=>setTimeout(r,120)); await splashP; await bootFlow; await new Promise(r=>setTimeout(r,30));
   if(CFG.startAsk==='continue'||!CFG.demoSeen||Sync.role||SHARE_ID||location.hash.includes('r=')||$('#expLock')) return;
   if(document.querySelector('.modal.open')||document.getElementById('coach')?.classList.contains('open')) return;
-  if(!hasContent()) return; const ts=lastEdit(); if(ts&&Date.now()-ts<START_GAP) return;
-  if(CFG.startAsk==='fresh'){ await startFresh(); return; }
+  /* вітаємо при кожному вході; мовчимо, лише коли сторінку оновили посеред роботи (урок є, правили його щойно) */
+  const nav=(performance.getEntriesByType('navigation')[0]||{}).type; if(nav==='reload'&&hasContent()&&Date.now()-lastEdit()<5*60e3) return;
+  if(CFG.startAsk==='fresh'){ if(hasContent()) await startFresh(); return; }
   openStartCard(); })();
 
 /* --- Бібліотека: розділ «Нещодавні» --- */
@@ -5587,44 +5600,9 @@ const PRICE='199 грн', SITE_URL='https://labboard.b-zavydovskyi.workers.dev/'
 const BUY_TG=BUY_URL||'https://t.me/zavydovsky_lab_bot?start=lb_buy';
 
 /* ---------- Функціонал+: екран, купівля, ключ на інші пристрої ---------- */
-const PLUS_L=[
-  ['tools show','clock','Ведення уроку','Таймер, «Хто відповідає?», калькулятор, шторка, прожектор'],
-  ['duo','users','Двоє біля дошки','Двоє учнів пишуть на панелі водночас, кожен своїм кольором'],
-  ['quiz summary','chart','Вправи й тести','Тести, пари, пропуски, картки-слова й підсумок відповідей'],
-  ['pdf screen','pdffile','PDF підручника як фон','Пишіть поверх сторінки, робіть знімок екрана одним кліком'],
-  ['record play','camera','Мікровідео з голосом','Запис пояснення й відтворення ходу розв\'язку'],
-  ['slides','slides','Кадри-слайди','Презентація просто на дошці'],
-  ['instr graph papers','ruler','Креслення й графіки','Лінійка, транспортир, циркуль, графіки, коса лінія, координати'],
-  ['ptable solub mol kits','spark','Хімія й символи','Таблиця Менделєєва, розчинність, молекули, усі набори символів'],
-  ['library export','lib','Бібліотека без меж','І експорт без підпису «Створено в LABBoard»'],
-  ['lesson','cloud','Спільний урок','Учні пишуть зі своїх пристроїв через ваш безкоштовний сервер']];
 let plusAfter=null, buyShown=false;
 const PLUS_GO={tools:()=>openLessonTools(),duo:()=>toggleDuo(true),quiz:()=>toggleBox(true),summary:()=>openQuizSummary(),pdf:()=>$('#pdfInput').click(),slides:()=>addSlide(),instr:()=>openInstrMenu(),mol:()=>openMolecules(),ptable:()=>openPTable(),solub:()=>openSolub(),graph:()=>openGraph(),library:()=>openLibrary(true),lesson:()=>$('#lessonBtn').click()};
 const baseUrl=()=>/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|\[)/.test(location.hostname)?location.origin+location.pathname:SITE_URL;
-openPlus=function(focus){
-  $('#wModal').classList.remove('ontop'); const card=$('#plusCard'); card.className='card p7'; plusAfter=focus&&!PLUS.active?focus:null; openModal('#plusModal');
-  const list=PLUS_L.map(([k,ic,t,d])=>`<div class="p7-i ${focus&&k.split(' ').includes(focus)&&!PLUS.active?'hl':''}">${svg(ic)}<span><b>${t}</b><span>${d}</span></span></div>`).join('');
-  const X='<button class="p7-x" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>';
-  if(PLUS.active){ const key=PLUS.dev?'':LS_get('kreida-key','');
-    card.innerHTML=`<div class="p7-top">${X}<h2>Функціонал+ відкрито</h2><p>${esc(PLUS.name)}</p></div><div class="p7-mid">
-      ${key?`<div class="p7-own"><div class="p7-kv"><code>${esc(key)}</code><button class="btn" id="p7Copy">Копіювати ключ</button></div>
-        <button class="btn" id="p7Dev">Відкрити на іншому пристрої</button></div>`:''}
-      <div class="p7-l">${list}</div></div><div class="p7-ft"><button class="btn pri big" style="width:100%" data-close>До дошки</button></div>`;
-    if(key){ $('#p7Copy').onclick=e=>{ const b=e.currentTarget; navigator.clipboard?.writeText(key).then(()=>{ b.textContent='Скопійовано'; setTimeout(()=>b.textContent='Копіювати ключ',1600); },()=>toast('Не вдалося скопіювати')); };
-      $('#p7Dev').onclick=()=>{ $('#plusModal').classList.remove('open'); LABPay.devices(key); }; }
-    return; }
-  const hit=focus&&PLUS_L.find(x=>x[0].split(' ').includes(focus)), pend=LABPay.pending();
-  card.innerHTML=`<div class="p7-top">${X}<h2>${hit?`«${hit[2]}» є у Функціоналі+`:'Функціонал+ для ваших уроків'}</h2><p>Один платіж назавжди, до ${LIC_SEATS} ваших пристроїв. Базова дошка лишається безкоштовною.</p></div>
-    <div class="p7-mid"><div class="p7-l">${list}</div></div>
-    <div class="p7-ft"><div class="p7-buy"><div class="p7-pr"><b>${PRICE}</b><span>назавжди</span></div><button class="btn pri big" id="p7Buy">${pend?'Продовжити оплату':'Купити'}</button></div>
-      <p class="p7-how">Оплата у вашому банку. Повна версія відкриється сама, зазвичай за хвилину-дві після оплати.</p>
-      <button class="p7-have" id="p7Have">Уже маю ключ</button>
-      <div class="p7-key" id="p7Key"><input class="inp" id="keyInp" aria-label="Ключ Функціоналу+" placeholder="KL1.…" autocomplete="off" spellcheck="false"><button class="btn pri" id="keyGo">Активувати</button></div></div>`;
-  $('#p7Buy').onclick=()=>openBuy();
-  $('#p7Have').onclick=e=>{ e.currentTarget.style.display='none'; $('#p7Key').classList.add('on'); $('#keyInp').focus(); };
-  const go=async()=>{ const b=$('#keyGo'); b.disabled=true; try{ await activateKey($('#keyInp').value); }finally{ b.disabled=false; } };
-  $('#keyGo').onclick=go; $('#keyInp').onkeydown=e=>{ if(e.key==='Enter') go(); };
-};
 const canBuy=EDITION!=='school';
 /* Значок на iPhone/iPad і вкладка Safari зберігають ключ окремо, а вбудований браузер месенджера його просто забуде */
 const inApp=()=>/FBAN|FBAV|FB_IAB|Instagram|Telegram|Viber/i.test(navigator.userAgent)||!!window.TelegramWebviewProxy||!!window.TelegramWebview;
@@ -5708,7 +5686,7 @@ function duoUI(){ let el=$('#duo'); if(!el){ el=document.createElement('div'); e
   const C=DUO_C(), bar=i=>{ const s=DUO.side[i]; return `<div class="db" data-s="${i}">${C.map(c=>`<button data-c="${c}" class="${!s.e&&s.c===c?'on':''}" aria-label="Колір"><i style="background:${c}"></i></button>`).join('')}<button data-dx="er" class="${s.e?'on':''}" title="Гумка" aria-label="Гумка">${svg('eraser')}</button><button data-dx="un" title="Скасувати останнє" aria-label="Скасувати останнє">${svg('undo')}</button></div>`; };
   el.innerHTML=`<div class="dv"></div><div class="dt"><button data-dx="new">Новий раунд</button><button class="go" data-dx="exit">Завершити</button></div>${bar(0)}${bar(1)}`; }
 function toggleDuo(on){
-  if(on&&!requirePlus('duo')) return; if(on&&Sync.role==='student') return; commitText(); hideMenus(); closeRadial(); toggleBox(false); if($('#coach')) $('#coach').classList.remove('open');
+  if(on&&!requirePlus('duo')) return; if(on&&Sync.role==='student') return; commitText(); hideMenus(); closeRadial(); toggleBox(false); if(DM.on) endDemo(1);
   DUO.on=on; DUO.P.clear(); st.sel.clear(); st.hover=null; document.body.classList.toggle('duo',on);
   if(on){ const C=DUO_C(); DUO.side=[{c:C[1],e:0,ids:[]},{c:C[2],e:0,ids:[]}]; if(document.body.classList.contains('zen')) toggleZen(); setTool('pen'); duoUI(); toast('Кожен пише на своїй половині. Панелі сховано, дошка не зсувається'); }
   $('#duo')&&$('#duo').classList.toggle('open',on); if(!on) updateProps(); layoutUI(); invalidate(); }
@@ -5764,7 +5742,171 @@ setTimeout(async()=>{ try{ if(navigator.storage&&navigator.storage.persist&&!(aw
     for(const [t,f] of TB_T) L.push(mk('Схема: '+t,()=>insertTable(f()),'grid','Вставити','таблиця шаблон')); return L; };
   const lt=$('#ltMenu .mh'); if(lt) lt.insertAdjacentHTML('afterend','<button id="ltDuo">✍️&nbsp; Двоє біля дошки</button>'); if($('#ltDuo')) $('#ltDuo').onclick=()=>{ hideMenus(); toggleDuo(true); }; }
 
-boot();
+/* =========================================================
+   LABBoard 2.8 — показ можливостей під предмет, екран Функціоналу+, labproject.com.ua
+   ========================================================= */
+const LAB_URL='https://labproject.com.ua/';
+const CALM=()=>{ try{ return matchMedia('(prefers-reduced-motion:reduce)').matches; }catch(_){ return false; } };
+
+/* ---------- Зміст показу для кожного профілю ---------- */
+const DEMO_S={
+  sci:{t:'Клітина — одиниця життя',s:'Біологія, 7 клас',ink:['Усе живе складається з клітин','клітина → тканина → орган'],pic:'cell',
+    q:['Яка органела синтезує АТФ?',['Рибосома','Мітохондрія','Ядро','Лізосома'],1],tf:['У рослинних клітинах є клітинна стінка',true],
+    c:['Чим рослинна клітина відрізняється від тваринної?',['має клітинну стінку','має хлоропласти','має велику вакуолю']],
+    d:[['Мітохондрія: що вона робить?',['тут іде дихання','має дві мембрани','синтезує АТФ']],['Хлоропласт: що він робить?',['тут іде фотосинтез','має хлорофіл','виділяє кисень']]]},
+  math:{t:'Теорема Піфагора',s:'Геометрія, 8 клас',ink:['c² = a² + b²','5² = 3² + 4²'],pic:'tri90',
+    q:['Катети дорівнюють 3 і 4. Яка гіпотенуза?',['6','7','5','12'],2],tf:['Сума кутів трикутника дорівнює 180°',true],
+    c:['Чи прямокутний трикутник зі сторонами 6, 8 і 10?',['6² + 8² = 36 + 64 = 100','10² = 100','отже, прямокутний']],
+    d:[['Розв\'яжіть:\n2x + 6 = 14',['2x = 14 – 6','2x = 8','x = 4']],['Розв\'яжіть:\n3x – 5 = 10',['3x = 10 + 5','3x = 15','x = 5']]]},
+  phys:{t:'Другий закон Ньютона',s:'Фізика, 9 клас',ink:['F = m · a','1 Н = 1 кг · 1 м/с²'],pic:'force',
+    q:['Тіло масою 2 кг рухається з прискоренням 3 м/с². Яка сила?',['1,5 Н','5 Н','6 Н','9 Н'],2],tf:['Одиниця сили — ньютон',true],
+    c:['Чому пасажир хитається вперед, коли автобус гальмує?',['автобус зменшує швидкість','тіло зберігає свою швидкість','це явище інерції']],
+    d:[['120 км за 2 год. Яка швидкість?',['v = s : t','v = 120 : 2','v = 60 км/год']],['5 м/с протягом 10 с. Який шлях?',['s = v · t','s = 5 · 10','s = 50 м']]]},
+  phil:{t:'Синоніми й антоніми',s:'Українська мова, 5 клас',ink:['гарний, вродливий — синоніми','день, ніч — антоніми'],pic:'words',
+    q:['У якій парі слова є антонімами?',['швидкий, прудкий','високий, низький','хата, будинок','мова, слово'],1],tf:['Синоніми близькі за значенням',true],
+    c:['Чим омоніми відрізняються від синонімів?',['омоніми однаково звучать','але мають різне значення','коса дівоча — коса гостра']],
+    d:[['Синоніми до слова «гарний»',['вродливий','красивий','чудовий']],['Антоніми до слова «веселий»',['сумний','похмурий','зажурений']]]},
+  prim:{t:'Число 10',s:'Математика, 1 клас',ink:['10 = 7 + 3','10 = 6 + 4'],pic:'house',
+    q:['Скільки буде 7 + 3?',['8','9','10','11'],2],tf:['У квадрата всі сторони рівні',true],
+    c:['Хто з тварин спить узимку?',['їжак','ведмідь','бабак']],
+    d:[['Порахуй!',['6 + 3 = 9','10 – 4 = 6','5 + 5 = 10']],['Порахуй!',['5 + 4 = 9','8 – 2 = 6','7 + 3 = 10']]]},
+  uni:{t:'Сонячна система',s:'Пізнаємо природу, 6 клас',ink:['8 планет і одна зоря','Земля — третя від Сонця'],pic:'sun',
+    q:['Яка планета найближча до Сонця?',['Венера','Меркурій','Марс','Земля'],1],tf:['Місяць — супутник Землі',true],
+    c:['Чому на Землі змінюються пори року?',['Земля обертається навколо Сонця','вісь Землі нахилена','півкулі нагріваються по-різному']],
+    d:[['Планети земної групи',['Меркурій','Венера','Земля, Марс']],['Планети-гіганти',['Юпітер','Сатурн','Уран, Нептун']]]}
+};
+const DEMO_C=[
+  {t:'Пишіть, як на звичайній дошці',d:'Пальцем, стилусом або мишкою. За хвилину покажемо, що ще вміє LABBoard.',f:'Безкоштовно'},
+  {t:'Намалювали криво, вийшло рівно',d:'Намалюйте коло чи стрілку й на мить затримайте перо. Спробуйте в рамці!',f:'Безкоштовно'},
+  {t:'Тест перевіряє себе сам',d:'Торкніться відповіді. Клас одразу побачить, чи правильно.',p:1},
+  {t:'Відповідь чекає під шторкою',d:'Тягніть шторку вниз і відкривайте по рядку, коли клас готовий.',p:1},
+  {t:'Двоє біля дошки водночас',d:'Екран ділиться навпіл. Кожен учень пише на своїй половині своїм кольором.',p:1}
+];
+function demoText(v,x,y,s,c,f){ const m=drawRich(null,v,0,0,s,null,f); const o={id:newId(),t:'x',x,y,s,c:c||'#17223f',v,bw:m.w,bh:m.h}; if(f) o.f=f; return o; }
+function demoWrap(v,x,y,w,s,c){ return demoText(wrapLines(v,w,s).join('\n'),x,y,s,c); }
+function demoFit(v,x,y,w,s,c){ let o=demoText(v,x,y,s,c,'h'); if(o.bw>w) o=demoText(v,x,y,s*w/o.bw,c,'h'); return o; }
+function demoStamp(id,cx,cy,mw,mh){ const it=Object.values(BOX).flatMap(t=>t.items).find(i=>i.id===id); if(!it) return []; const sv=st.color; st.color='#17223f'; let objs; try{ objs=flatObjs(it.make()); }finally{ st.color=sv; }
+  const ub=union(objs.map(o=>({...o}))), g=newId(), ox=(ub[0]+ub[2])/2, oy=(ub[1]+ub[3])/2, k=Math.min(mw/(ub[2]-ub[0]),mh/(ub[3]-ub[1]));
+  return objs.map(o=>{ let n=scaleObj({...o},ox,oy,k); delete n.np; n=translateObj(n,cx-ox,cy-oy); n.id=newId(); n.g=g; if(n.t==='x'){ const m=drawRich(null,n.v,0,0,n.s,null,n.f); n.bw=m.w; n.bh=m.h; } return n; }); }
+function demoPic(id,cx,cy,w,h){ const N='#17223f', E=(x,y,r,c,fl)=>({id:newId(),t:'e',x1:x-r,y1:y-r,x2:x+r,y2:y+r,c,w:3,...(fl?{fl}:{})}), k=Math.min(w/(id==='sun'?590:440),h/260), X=x=>cx+x*k, Y=y=>cy+y*k;
+  if(id==='force') return [{id:newId(),t:'l',x1:X(-210),y1:Y(80),x2:X(210),y2:Y(80),c:N,w:4,ls:'solid'},{id:newId(),t:'r',x1:X(-130),y1:Y(-30),x2:X(20),y2:Y(80),c:'#1d6fe0',w:4,fl:'soft'},demoText('m',X(-72),Y(-2),44*k,N,'h'),{id:newId(),t:'a',x1:X(20),y1:Y(25),x2:X(190),y2:Y(25),c:'#d62839',w:6,ls:'solid'},demoText('F',X(100),Y(-42),44*k,'#d62839','h'),{id:newId(),t:'a',x1:X(-110),y1:Y(-75),x2:X(0),y2:Y(-75),c:'#1f8a5b',w:4,ls:'solid'},demoText('a',X(-64),Y(-125),40*k,'#1f8a5b','h')];
+  if(id==='sun'){ const o=[E(X(-225),cy,70*k,'#f2a516','solid')]; [[-110,12,'#8b8f9c'],[-55,18,'#d9974a'],[10,20,'#1d6fe0'],[75,15,'#d6502f'],[165,42,'#c78f5a']].forEach(([x,r,c])=>o.push(E(X(x),cy,r*k,c,'solid'))); const m=demoText('Земля',0,0,30*k,'#1d6fe0','h'); o.push({...m,x:X(10)-m.bw/2,y:Y(40)}); return o; }
+  if(id==='words'){ const n=(v,x,y,c)=>({id:newId(),t:'n',x:X(x),y:Y(y),w:170*k,h:104*k,c,v}); return [n('гарний',-210,-120,'#f8e58c'),n('вродливий',40,-120,'#bfe8b8'),{id:newId(),t:'a',x1:X(-32),y1:Y(-68),x2:X(32),y2:Y(-68),c:N,w:4,ls:'solid'},n('день',-210,20,'#bcdcf2'),n('ніч',40,20,'#d9cdf4'),{id:newId(),t:'a',x1:X(-32),y1:Y(72),x2:X(32),y2:Y(72),c:N,w:4,ls:'solid'}]; }
+  return demoStamp(id,cx,cy,w,h); }
+
+/* ---------- Рушій показу: окрема сторінка, живе письмо поверх дошки ---------- */
+var DM={on:false,i:-1,pid:null,F:[],A:[],T:[],back:null,por:false};
+const demoPlus=()=>EDITION!=='school';
+function buildDemo(por){ const D=DEMO_S[CFG.profile]||DEMO_S.uni, FW=por?620:1200, FH=por?700:720, F=[0,1,2,3,4].map(i=>({x:i*(FW+1400),y:0,w:FW,h:FH})), O=[], N='#17223f', G='#33405e', X=(i,x)=>F[i].x+x;
+  if(por){ O.push(demoText(D.s,X(0,30),20,26,'#4d5873'),demoWrap(D.t,X(0,30),62,560,50,N),...demoPic(D.pic,X(0,310),350,500,240)); }
+  else O.push(demoText(D.s,X(0,60),50,28,'#4d5873'),demoText(D.t,X(0,60),100,62,N),...demoPic(D.pic,X(0,330),430,500,360));
+  const box=por?[30,370,590,690]:[760,120,1150,660]; O.push(demoText('Розумні фігури',X(1,por?30:60),por?14:40,por?42:46,N),{id:newId(),t:'r',x1:X(1,box[0]),y1:box[1],x2:X(1,box[2]),y2:box[3],c:'#8a96b0',w:3,ls:'dash'},demoText('Спробуйте тут',X(1,box[0]+20),box[1]+14,30,'#4d5873','h'));
+  O.push(demoText('Перевірте себе',X(2,por?30:60),por?14:40,por?42:46,N)); const q1=qMake('test',D.q[0],D.q[1],D.q[2],{id:newId(),x:X(2,por?20:60),y:por?90:140,w:por?580:560,s:por?28:26}); O.push(q1,qMake('tf',D.tf[0],[],D.tf[1],{id:newId(),x:X(2,por?20:660),y:por?110+q1.h:140,w:por?580:480,s:por?28:26})); F[2].h=Math.max(F[2].h,por?O[O.length-1].y+O[O.length-1].h+20:0);
+  const cq=demoWrap(D.c[0],X(3,por?30:60),por?20:50,por?560:1080,por?42:50,N); O.push(cq); DM.cy=cq.y+cq.bh+(por?84:84); D.c[1].forEach((v,k)=>O.push(demoFit('✓ '+v,X(3,por?30:70),DM.cy+k*(por?98:104),por?560:1050,por?46:54,'#13804b')));
+  const h=FW/2; O.push({id:newId(),t:'l',x1:X(4,h),y1:0,x2:X(4,h),y2:FH,c:'#8a96b0',w:3,ls:'dash'}); D.d.forEach((q,k)=>O.push(demoWrap(q[0],X(4,k*h+(por?14:50)),por?20:50,por?270:500,por?32:36,G)));
+  for(const o of O) if(o.t==='q'){ o.h=qLayout(o).h; delete o._ql; } DM.F=F; DM.por=por; return mkPage({paper:'dots',board:3,objects:O}); }
+function demoIns(){ const c=$('#coach').getBoundingClientRect(), z=c.width<innerWidth*0.7; return z?{L:c.right+34,R:34,T:82,B:134}:{L:14,R:14,T:18,B:innerHeight-c.top+18}; }
+function demoFly(i,ms){ flyTo(DM.F[i],CALM()?10:ms); }
+/* письмо: напис проявляється за пером; фігура — штрихом, який вирівнюється */
+function demoWrite(list){ const t0=performance.now(); for(const a of list){ a.t0=t0+a.at; DM.A.push(a); } if(CALM()) demoFlush(); req(); }
+function demoPut(a){ const p=st.pages.find(q=>q.id===DM.pid); if(p){ p.objects=[...p.objects,a.o]; invalidate(); if(a.k==='f'&&typeof FX!=='undefined') FX.push({k:'snap',b:union([a.o]),t0:performance.now()}); } }
+function demoFlush(){ const A=DM.A; DM.A=[]; A.forEach(demoPut); }
+function demoInk(i){ const D=DEMO_S[CFG.profile]||DEMO_S.uni, X=x=>DM.F[i].x+x, por=DM.por, B='#1d6fe0', R='#d62839';
+  if(i===0) return D.ink.map((v,k)=>{ const o=por?demoFit(v,X(30),520+k*76,560,46,k?R:B):demoFit(v,X(640),300+k*120,540,58,k?R:B); return {k:'t',o,at:500+k*1500,d:1300}; });
+  if(i===1){ const w=(pts,o,at)=>({k:'f',o:{id:newId(),w:5,...o},p:pts,at,d:1100}), W=(a,b)=>Math.sin(a*2.1+b)*7; const c=por?[170,190,92]:[220,300,130], r=por?[330,105,570,275]:[430,180,690,420], y=por?320:570, x1=por?70:90, x2=por?550:690;
+    const cp=[]; for(let k=0;k<=46;k++){ const a=-1.4+k/46*6.35, q=c[2]+W(a,1); cp.push([X(c[0]+Math.cos(a)*q),c[1]+Math.sin(a)*q,.5]); }
+    const V=[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]],[r[0],r[1]]], rp=[]; for(let k=0;k<4;k++) for(let j=0;j<12;j++){ const t=j/12; rp.push([X(V[k][0]+(V[k+1][0]-V[k][0])*t+W(k*3+t*4,2)*.8),V[k][1]+(V[k+1][1]-V[k][1])*t+W(k*5+t*4,0)*.8,.5]); }
+    const ap=[]; for(let k=0;k<=24;k++) ap.push([X(x1+(x2-x1)*k/24),y+W(k/5,0),.5]); [[-26,-20],[0,0],[-26,20]].forEach(q=>ap.push([X(x2+q[0]),y+q[1],.5]));
+    return [w(cp,{t:'e',x1:X(c[0]-c[2]),y1:c[1]-c[2],x2:X(c[0]+c[2]),y2:c[1]+c[2],c:R},600),w(rp,{t:'r',x1:X(r[0]),y1:r[1],x2:X(r[2]),y2:r[3],c:B},2300),w(ap,{t:'a',x1:X(x1),y1:y,x2:X(x2),y2:y,c:'#13804b',ls:'solid'},4000)]; }
+  if(i===4){ const h=DM.F[4].w/2, out=[]; const wm=por?278:490, z=Math.min(por?46:58,...D.d.flatMap(q=>q[1]).map(v=>{ const o=demoText(v,0,0,100,B,'h'); return wm*100/o.bw; })); D.d.forEach((q,s)=>q[1].forEach((v,k)=>out.push({k:'t',o:demoText(v,X(s*h+(por?16:54)),(por?190:230)+k*120,z,s?R:B,'h'),at:700+k*1350+s*260,d:1050,n:s?'Максим':'Оля',s}))); return out; }
+  return []; }
+{ const _fx=drawOverlayFx, tag=(c,x,y,col,n,px)=>{ c.save(); c.fillStyle=col; c.strokeStyle='#fff'; c.lineWidth=2.5*px; c.beginPath(); c.arc(x,y,8*px,0,7); c.fill(); c.stroke(); if(n){ c.font=`800 ${14*px}px Manrope,sans-serif`; const w=c.measureText(n).width+18*px; c.beginPath(); c.roundRect?c.roundRect(x+12*px,y+8*px,w,26*px,9*px):c.rect(x+12*px,y+8*px,w,26*px); c.fill(); c.fillStyle='#fff'; c.textAlign='left'; c.textBaseline='middle'; c.fillText(n,x+21*px,y+21.5*px); } c.restore(); };
+  drawOverlayFx=function(c,v,now){ if(DM.A.length){ const px=1/v.s, L=DM.A.filter(a=>now>=a.t0), end=[]; 
+      for(const a of L){ const t=Math.min(1,(now-a.t0)/a.d), o=a.o;
+        if(a.k==='t'){ c.save(); c.beginPath(); c.rect(o.x-20,o.y-30,20+(o.bw+10)*t,o.bh+60); c.clip(); drawObj(c,o); c.restore(); tag(c,o.x+o.bw*t,o.y+o.bh*(.62+.2*Math.sin(t*26)),o.c,a.n,px); if(t>=1) end.push(a); }
+        else { const n=Math.max(2,Math.ceil(a.p.length*t)), q=a.p[n-1]; drawObj(c,{id:'dm',t:'s',c:o.c,w:o.w,h:0,pr:0,p:a.p.slice(0,n)}); tag(c,q[0],q[1],o.c,'',px); if(now>a.t0+a.d+380) end.push(a); } }
+      if(end.length){ DM.A=DM.A.filter(a=>!end.includes(a)); end.forEach(demoPut); } req(); }
+    _fx(c,v,now); }; }
+
+function startDemo(step){
+  if(Sync.role==='student') return; if(Sync.open){ toast('Показ можна відкрити після спільного уроку'); return; }
+  if(DM.on) endDemo(1); commitText(); hideMenus(); closeRadial(); toggleBox(false); if(CFG.ui==='lesson') setUiMode('prep',true); if(document.body.classList.contains('zen')) toggleZen(); if($('#curtain').classList.contains('open')) toggleCurtain(false);
+  DM.back={cur:st.cur,only:st.pages.length===1&&!page().objects.length,tool:st.tool,color:st.color}; const pg=buildDemo(innerWidth<700||innerWidth<innerHeight*.8);
+  DM.on=true; DM.i=-1; DM.pid=pg.id; DM.done={}; DM.A=[]; if(DM.back.only) st.pages=[pg]; else st.pages.push(pg); CFG.demoSeen=1; CFG.demoPid=pg.id; saveCfg(); document.body.classList.add('demo'); goPage(st.pages.length-1); layoutUI(); demoGo(typeof step==='number'?step:0,1);
+}
+function demoGo(i,first){ if(!DM.on) return; DM.T.forEach(clearTimeout); DM.T=[]; demoFlush(); if($('#curtain').classList.contains('open')) toggleCurtain(false);
+  if(i>=DEMO_C.length){ demoFinish(); return; } if(i<0) return; const s=DEMO_C[i], el=$('#coach'), later=(f,ms)=>DM.T.push(setTimeout(()=>{ if(DM.on&&DM.i===i) f(); },ms)); DM.i=i;
+  el.innerHTML=`<div class="co-hd"><span class="co-bar" role="img" aria-label="Крок ${i+1} з ${DEMO_C.length}">${DEMO_C.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><button class="co-x" aria-label="Закрити показ">×</button></div><h3>${s.t}</h3><p>${s.d}</p>${s.p&&demoPlus()&&!PLUS.active?'<span class="co-plus">Функціонал+</span>':s.f&&demoPlus()&&!PLUS.active?`<span class="co-free">${s.f}</span>`:''}
+    <div class="co-row">${i?'<button class="btn bk" aria-label="Назад">←</button>':''}<button class="btn pri">${i===DEMO_C.length-1?'Готово':'Далі'}</button></div>`;
+  el.classList.add('open'); el.querySelector('.co-x').onclick=()=>endDemo(); el.querySelector('.pri').onclick=()=>demoGo(DM.i+1); const bk=el.querySelector('.bk'); if(bk) bk.onclick=()=>demoGo(DM.i-1);
+  st.sel.clear(); setTool('pen'); setColor('#7c3aed'); demoFly(i,first?10:800);
+  if(!DM.done[i]){ DM.done[i]=1; const A=demoInk(i); if(A.length){ if(first||CALM()) demoWrite(A); else later(()=>demoWrite(A),500); DM.T.length&&(DM.pend=0); } }
+  if(i===3) later(()=>{ const y=toScreen(0,DM.cy)[1]; toggleCurtain(true,true); const c=$('#curtain'), step=(DM.por?98:104)*page().view.s; c.classList.add('drag'); c.style.top=(y-8)+'px'; later(()=>{ c.classList.remove('drag'); c.style.top=(y+step-3)+'px'; later(()=>c.classList.add('drag'),800); },1500); },first||CALM()?120:880);
+}
+/* прибираємо лише сторінку показу: уроки людини не чіпаємо */
+function endDemo(quiet){ if(!DM.on) return; DM.T.forEach(clearTimeout); DM.T=[]; DM.A=[]; DM.on=false; DM.i=-1; const B=DM.back||{cur:0}; if($('#curtain').classList.contains('open')) toggleCurtain(false); $('#curtain').classList.remove('drag');
+  document.body.classList.remove('demo'); $('#coach').classList.remove('open'); FLY=null; st.pages=st.pages.filter(p=>p.id!==DM.pid); if(!st.pages.length) st.pages=[newPage()]; goPage(Math.min(B.cur,st.pages.length-1)); DM.pid=null; delete CFG.demoPid; saveCfg();
+  if(B.only){ const P=PROFILES[CFG.profile||'uni']; if(!page().objects.length&&(P.paper!=='kosa'||PLUS.active)) page().paper=P.paper; page().view.s=1; page().view.x=-W/2; page().view.y=-H/2; } setTool(B.tool||'pen'); setColor(B.color||'#1a1a2e'); layoutUI(); updateProps(); updateZoomUI(); invalidate(); scheduleSave(); if(!quiet) toast('Показ завжди тут: Меню → «Показ можливостей»'); }
+function demoFinish(){ endDemo(1); if(PLUS.active||!demoPlus()){ toast(EDITION==='school'?'Готово! Помітили помилку чи маєте ідею? Меню → «Відгук тестувальника»':'Готово! Дошка ваша'); return; } openOffer(); }
+addEventListener('keydown',e=>{ if(!DM.on||LABPay.on||isTyping(e.target)||document.querySelector('.modal.open')||e.ctrlKey||e.metaKey||e.altKey) return; const k=e.key; if(k==='ArrowRight'||k==='PageDown') demoGo(DM.i+1); else if(k==='ArrowLeft'||k==='PageUp') demoGo(DM.i-1); else if(k==='Escape') endDemo(); else return; e.preventDefault(); e.stopImmediatePropagation(); },true);
+$('#curtain').addEventListener('pointerdown',()=>{ if(DM.on){ DM.T.forEach(clearTimeout); DM.T=[]; $('#curtain').classList.add('drag'); } },true);
+{ let rt=0; addEventListener('resize',()=>{ if(!DM.on) return; clearTimeout(rt); rt=setTimeout(()=>{ if(!DM.on) return; const por=innerWidth<700||innerWidth<innerHeight*.8; if(por!==DM.por){ const i=DM.i; startDemo(i); } else demoFly(DM.i,10); },250); }); }
+
+/* Перший запуск: спершу вибір предмета, потім показ. Чекаємо, поки boot() справді закінчить */
+(async()=>{ await splashP; await bootFlow; if(Sync.role||SHARE_ID||location.hash.includes('r=')) return;
+  /* показ обірвали перезавантаженням — прибираємо його сторінку */
+  if(CFG.demoPid){ const k=st.pages.filter(p=>p.id!==CFG.demoPid); if(k.length!==st.pages.length){ st.pages=k.length?k:[newPage()]; goPage(0); scheduleSave(); } delete CFG.demoPid; saveCfg(); }
+  /* у версії 2.7 показ запускався під вікном вибору: таким людям показуємо його ще раз, якщо вони нічого не дописали */
+  const one=st.pages.length===1&&page(), old=one&&one.objects.some(o=>o.v==='Клітина — одиниця життя')&&one.objects.some(o=>/^Демо-урок LABBoard/.test(o.v||''));
+  if(CFG.demoSeen&&CFG.demo28!==2&&old){ await archiveCurrent(); st.pages=[newPage()]; goPage(0); scheduleSave(); CFG.demoSeen=0; }   /* дописане людиною йде в «Нещодавні» */
+  CFG.demo28=2; saveCfg(); if(CFG.demoSeen) return; if(hasContent()){ CFG.demoSeen=1; saveCfg(); return; }
+  const busy=()=>document.querySelector('.modal.open')||LABPay.on||action; do{ while(busy()) await new Promise(r=>setTimeout(r,200)); await new Promise(r=>setTimeout(r,250)); }while(busy());
+  if(CFG.demoSeen||DM.on||DUO.on||Sync.role||hasContent()) return; startDemo(); })();
+
+/* ---------- Ілюстрації ---------- */
+const PH=(s)=>`<svg viewBox="0 0 280 158" aria-hidden="true"><rect width="280" height="158" fill="#fbf7ec"/>${s}</svg>`, PT=(x,y,s,c,t,f='Caveat,cursive',w=600,a='start')=>`<text x="${x}" y="${y}" font-family="${f}" font-weight="${w}" font-size="${s}" fill="${c}" text-anchor="${a}">${t}</text>`, MR='Manrope,sans-serif';
+const PEN=(d,c,k='')=>`<path class="pen ${k}" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+const PLUS_SC=[
+  {k:'duo',t:'Двоє біля дошки',d:'Два учні пишуть водночас, кожен своїм кольором',demo:4,p:()=>PH(`<path d="M140 0v158" stroke="#8a96b0" stroke-width="2" stroke-dasharray="6 6"/>${PT(18,34,15,'#33405e','2x + 6 = 14',MR,700)}${PT(158,34,15,'#33405e','3x − 5 = 10',MR,700)}${PT(18,72,27,'#1d6fe0','2x = 8')}${PT(158,72,27,'#d62839','3x = 15')}${PT(18,108,27,'#1d6fe0','x = 4')}${PT(158,108,27,'#d62839','x = 5')}${PEN('M16 122c22-6 46 5 74-3','#1d6fe0')}${PEN('M156 122c26-5 44 4 72-2','#d62839','d2')}`)},
+  {k:'quiz summary',t:'Вправи, що перевіряють себе',d:'Тести, пари, пропуски, правда чи неправда',demo:2,p:()=>PH(`<rect x="34" y="14" width="212" height="130" rx="12" fill="#fff" stroke="#d9dfea"/><rect x="34" y="14" width="212" height="5" rx="2" fill="#2fbf7f"/>${PT(50,42,14,'#17223f','Яка органела синтезує АТФ?',MR,700)}<rect x="48" y="54" width="184" height="24" rx="7" fill="#eef1f8"/>${PT(60,71,13,'#33405e','Рибосома',MR,600)}<rect x="48" y="83" width="184" height="24" rx="7" fill="#1d8a59"/>${PT(60,100,13,'#fff','Мітохондрія',MR,800)}<path class="pen" pathLength="1" d="M208 95l5 5 9-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="48" y="112" width="184" height="24" rx="7" fill="#eef1f8"/>${PT(60,129,13,'#33405e','Ядро',MR,600)}`)},
+  {k:'tools show',t:'Ведення уроку',d:'Шторка, таймер, прожектор, «Хто відповідає?»',demo:3,p:()=>PH(`${PT(20,34,16,'#17223f','Назвіть три ознаки',MR,800)}${PT(20,70,27,'#13804b','✓ клітинна стінка')}<rect y="86" width="280" height="72" fill="#232a3d"/><rect x="106" y="77" width="68" height="18" rx="9" fill="#3c465f"/><path d="M130 84h20M130 88h20" stroke="#cfd6e4" stroke-width="2" stroke-linecap="round"/><circle cx="238" cy="42" r="26" fill="#fff" stroke="#d9dfea" stroke-width="5"/><path class="pen" pathLength="1" d="M238 16a26 26 0 1 1-26 26" fill="none" stroke="#f2a516" stroke-width="5" stroke-linecap="round"/>${PT(238,47,14,'#17223f','1:30',MR,800,'middle')}`)},
+  {k:'pdf screen',t:'Підручник на дошці',d:'Відкрийте PDF і пишіть просто поверх сторінки',p:()=>PH(`<path d="M46 10h188v148H46z" fill="#fff" stroke="#d9dfea"/>${PT(62,34,14,'#17223f','§ 12. Фотосинтез',MR,800)}<path d="M62 48h92M62 60h84M62 72h92M62 118h156M62 130h148M62 142h120" stroke="#c3cad8" stroke-width="4" stroke-linecap="round"/><rect x="168" y="44" width="52" height="56" rx="6" fill="#dff2e4"/><path d="M194 92V68m0 8c-12 0-16-8-16-14 10 0 16 5 16 14zm0-6c0-10 6-15 16-15 0 8-6 15-16 15z" fill="#2fae6c" stroke="#1d8a59" stroke-width="2"/><path d="M60 118h112" stroke="#ffd84d" stroke-width="13" opacity=".6"/>${PEN('M196 38c-34-2-40 66-2 68s44-70-4-68','#d62839')}${PT(62,107,21,'#1d6fe0','запам\'ятати!')}`)},
+  {k:'record play',t:'Мікровідео з голосом',d:'Запишіть пояснення й надішліть класу',p:()=>PH(`${PT(28,52,30,'#17223f','S = a · b')}${PEN('M30 68c30-7 62 5 98-3','#1d6fe0')}<rect x="28" y="84" width="74" height="42" fill="none" stroke="#17223f" stroke-width="3"/>${PT(60,80,18,'#17223f','a')}${PT(108,112,18,'#17223f','b')}<rect x="168" y="16" width="92" height="28" rx="14" fill="#17223f"/><circle cx="184" cy="30" r="6" fill="#ff5a5a"/>${PT(197,35,13,'#fff','0:42',MR,800)}<circle cx="196" cy="92" r="27" fill="#1d8a59"/><path d="M188 78v28l22-14z" fill="#fff"/><path d="M20 144h240" stroke="#d3d9e6" stroke-width="5" stroke-linecap="round"/><path class="pen" pathLength="1" d="M20 144h128" stroke="#f2a516" stroke-width="5" stroke-linecap="round"/>`)},
+  {k:'instr graph papers ptable solub mol kits',t:'Інструменти предмета',d:'Креслення, графіки, молекули, таблиця Менделєєва',p:()=>PH(`<path d="M20 124h104M36 142V20" stroke="#8a96b0" stroke-width="2.5" stroke-linecap="round"/>${PEN('M42 32c14 96 42 96 58 0','#7c3aed')}${PT(82,30,17,'#7c3aed','y = x²')}<path d="M176 60l26 15v30l-26 15-26-15V75z" fill="none" stroke="#17223f" stroke-width="3.5" stroke-linejoin="round"/><circle cx="176" cy="90" r="15" fill="none" stroke="#17223f" stroke-width="3"/><path d="M202 75l20-12" stroke="#17223f" stroke-width="3.5"/>${PT(224,64,19,'#d62839','OH')}<g transform="rotate(-8 200 136)"><rect x="132" y="126" width="138" height="22" rx="4" fill="#ffd97a" stroke="#c8931d" stroke-width="1.5"/><path d="M142 126v9M152 126v6M162 126v6M172 126v9M182 126v6M192 126v6M202 126v9M212 126v6M222 126v6M232 126v9M242 126v6M252 126v6M262 126v9" stroke="#7a5608" stroke-width="1.5"/></g><rect x="222" y="82" width="38" height="38" rx="7" fill="#1d6fe0"/>${PT(241,109,20,'#fff','Fe',MR,800,'middle')}`)}
+];
+const PLUS_REST=[['slides','slides','Кадри-слайди','Презентація просто на дошці'],['library export','lib','Бібліотека без меж','І експорт без підпису «Створено в LABBoard»'],['lesson','cloud','Спільний урок','Учні пишуть зі своїх пристроїв через ваш безкоштовний сервер']];
+const LAB_LINE=`Автор — Богдан Завидовський, учитель. Інші додатки проєкту: <a href="${LAB_URL}" target="_blank" rel="noopener">labproject.com.ua</a>`;
+const P7X='<button class="p7-x" data-close aria-label="Закрити"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>';
+function openPlus(focus){
+  $('#wModal').classList.remove('ontop'); const card=$('#plusCard'), act=PLUS.active; card.className='card p7 p8'; plusAfter=focus&&!act?focus:null; openModal('#plusModal');
+  const has=k=>focus&&!act&&k.split(' ').includes(focus), hero=PLUS_SC.find(s=>has(s.k)), rh=PLUS_REST.find(s=>has(s[0]));
+  const cell=s=>{ const dm=s.demo!=null, tag=dm?'button':'div'; return `<${tag} class="sc-i" ${dm?`data-dm="${s.demo}"`:''}><span class="sc-p">${s.p()}</span><b>${s.t}</b><span>${s.d}</span>${dm?'<em>Показати в дії</em>':''}</${tag}>`; };
+  const list=(hero?`<div class="sc-hero"><span class="sc-p">${hero.p()}</span><div><b>${hero.t}</b><p>${hero.d}.</p>${hero.demo!=null?`<button class="btn" data-dm="${hero.demo}">Показати в дії</button>`:''}</div></div><h4>І ще у Функціоналі+</h4>`:'')
+    +`<div class="sc">${PLUS_SC.filter(s=>s!==hero).map(cell).join('')}</div><div class="p7-l">${PLUS_REST.map(([k,ic,t,d])=>`<div class="p7-i ${has(k)?'hl':''}">${svg(ic)}<span><b>${t}</b><span>${d}</span></span></div>`).join('')}</div><p class="p7-lab">${LAB_LINE}</p>`;
+  const key=act&&!PLUS.dev?LS_get('kreida-key',''):'', pend=LABPay.pending();
+  card.innerHTML=act?`<div class="p7-top">${P7X}<h2>Функціонал+ відкрито</h2><p>${esc(PLUS.name)}</p></div><div class="p7-mid">${key?`<div class="p7-own"><div class="p7-kv"><code>${esc(key)}</code><button class="btn" id="p7Copy">Копіювати ключ</button></div><button class="btn" id="p7Dev">Відкрити на іншому пристрої</button></div>`:''}${list}</div><div class="p7-ft"><button class="btn pri big" style="width:100%" data-close>До дошки</button></div>`
+   :`<div class="p7-top">${P7X}<h2>${hero?'Це є у Функціоналі+':rh?`«${rh[2]}» є у Функціоналі+`:'Функціонал+ для ваших уроків'}</h2><p>Один платіж назавжди, до ${LIC_SEATS} ваших пристроїв. Базова дошка лишається безкоштовною.</p></div>
+    <div class="p7-mid">${list}</div>
+    <div class="p7-ft"><div class="p7-buy"><div class="p7-pr"><b>${PRICE}</b><span>назавжди</span></div><button class="btn pri big" id="p7Buy">${pend?'Продовжити оплату':'Купити'}</button></div>
+      <p class="p7-how">Оплата у вашому банку. Повна версія відкриється сама, зазвичай за хвилину-дві після оплати.</p><button class="p7-have" id="p7Have">Уже маю ключ</button>
+      <div class="p7-key" id="p7Key"><input class="inp" id="keyInp" aria-label="Ключ Функціоналу+" placeholder="KL1.…" autocomplete="off" spellcheck="false"><button class="btn pri" id="keyGo">Активувати</button></div></div>`;
+  card.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{ $('#plusModal').classList.remove('open'); startDemo(+b.dataset.dm); });
+  if(key){ $('#p7Copy').onclick=e=>{ const b=e.currentTarget; navigator.clipboard?.writeText(key).then(()=>{ b.textContent='Скопійовано'; setTimeout(()=>b.textContent='Копіювати ключ',1600); },()=>toast('Не вдалося скопіювати')); }; $('#p7Dev').onclick=()=>{ $('#plusModal').classList.remove('open'); LABPay.devices(key); }; }
+  if(act) return; $('#p7Buy').onclick=()=>openBuy();
+  $('#p7Have').onclick=e=>{ e.currentTarget.style.display='none'; $('#p7Key').classList.add('on'); $('#keyInp').focus(); };
+  const go=async()=>{ const b=$('#keyGo'); b.disabled=true; try{ await activateKey($('#keyInp').value); }finally{ b.disabled=false; } }; $('#keyGo').onclick=go; $('#keyInp').onkeydown=e=>{ if(e.key==='Enter') go(); };
+}
+function openOffer(){ const card=$('#plusCard'), ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7"/></svg>', li=a=>a.map(t=>`<li>${ok}${t}</li>`).join(''); plusAfter=null; card.className='card p7 p8'; openModal('#plusModal');
+  card.innerHTML=`<div class="p7-top">${P7X}<h2>Дошка ваша. З чого почнемо?</h2><p>Пишіть безкоштовно скільки завгодно. Функціонал+ можна додати будь-коли.</p></div><div class="p7-mid"><div class="of">
+    <div><h3>Базова дошка</h3><span class="pr">0 грн<small>без реєстрації</small></span><ul>${li(['Маркери, виділювач, точкова гумка','Розумні фігури, текст, стікери, фото','Таблиці й готові схеми','PDF і PNG з підписом LABBoard','До 3 уроків у бібліотеці'])}</ul></div>
+    <div class="g"><h3>Функціонал+</h3><span class="pr">${PRICE}<small>назавжди</small></span><ul>${li(['Усе з базової дошки','Тести, шторка, таймер, прожектор','Двоє біля дошки водночас','PDF підручника й мікровідео з голосом','Креслення, графіки, молекули, усі символи','До '+LIC_SEATS+' ваших пристроїв'])}</ul></div></div><p class="p7-lab">${LAB_LINE}</p></div>
+    <div class="p7-ft"><div class="of-b"><button class="btn big" data-close>Почати безкоштовно</button><button class="btn pri big" id="ofBuy">Купити</button></div></div>`;
+  $('#ofBuy').onclick=()=>openBuy(); }
+/* золота кнопка поруч із логотипом */
+{ const l=$('#logo'), b=document.createElement('button'); b.id='plusBtn'; b.title='Функціонал+: 199 грн назавжди'; b.setAttribute('aria-label','Функціонал+'); b.innerHTML=svg('spark')+'<span>Функціонал+</span>'; if(canBuy){ l.appendChild(b); b.onclick=e=>{ e.stopPropagation(); openPlus(); }; }
+  const lt=$('#ltMenu'); HUB.forEach(s=>s.items.forEach(i=>{ if(i[0]==='demo') i[2]='Показ можливостей'; })); }
+
+var bootFlow=boot();
 </script>
 </body>
 </html>

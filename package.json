@@ -1,6 +1,6 @@
 {
   "name": "labboard",
-  "version": "2.7.0",
+  "version": "2.8.2",
   "description": "LABBoard — інтерактивна дошка й сервер спільного уроку на Cloudflare. Проєкт LAB Богдана Завидовського.",
   "scripts": {
     "dev": "wrangler dev",
