@@ -37,9 +37,9 @@
   },
   {
    "path": "/index.html",
-   "hash": "1bf30593859c4ec2acfc363e36603fd4",
-   "size": 1072003,
-   "b64": 1429340,
+   "hash": "fc581c80e854ee36af57f6d76e94b833",
+   "size": 1073702,
+   "b64": 1431604,
    "type": "text/html; charset=utf-8"
   },
   {
@@ -51,9 +51,9 @@
   },
   {
    "path": "/sw.js",
-   "hash": "2c9fbeb486d5b63ec73f93aebbe8435d",
-   "size": 1533,
-   "b64": 2044,
+   "hash": "d7f9791007840ef9ce5e3379f8645253",
+   "size": 1535,
+   "b64": 2048,
    "type": "text/javascript; charset=utf-8"
   },
   {
